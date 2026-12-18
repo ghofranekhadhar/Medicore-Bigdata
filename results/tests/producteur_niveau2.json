@@ -1,0 +1,11 @@
+{
+  "source": "simulation",
+  "run_id": "sim-perf-niveau2-001",
+  "topic": "accessflow.activite.v1",
+  "messages_envoyes": 50,
+  "debit_demande_messages_s": 50.0,
+  "debit_observe_messages_s": 49.96315771708026,
+  "duree_secondes": 1.0007373890002782,
+  "delegations_reference": 16,
+  "termine_utc": "2026-12-10T22:32:16.491755+00:00"
+}

@@ -1,0 +1,11 @@
+INTERPRÉTATION DES GRAPHIQUES — Nabeul
+===========================================
+
+La population la plus élevée est celle de HAMMAMET (96,181 habitants).
+Le plus grand nombre de centres recensés est observé à MENZEL TEMIME (17 centres).
+Le taux le plus élevé est celui de MENZEL TEMIME (2.36 centres pour 10 000 habitants).
+Parmi les délégations avec au moins un centre, DAR CHAABANE FEHRI présente le plus grand nombre d'habitants par centre (51174).
+Délégations sans centre recensé : EL MIDA, TAKELSA.
+Le nuage de points présente une corrélation linéaire descriptive de 0.54 entre population et nombre de centres. Cette association ne permet pas, à elle seule, de conclure à une accessibilité géographique.
+
+Limite : les graphiques décrivent la répartition quantitative des centres recensés. Ils ne mesurent ni les distances, ni les temps de trajet, ni la capacité des établissements.

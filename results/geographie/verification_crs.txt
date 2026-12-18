@@ -1,0 +1,73 @@
+VÉRIFICATION DU SYSTÈME DE COORDONNÉES (CRS) — LIMITES DE NABEUL
+==================================================================
+
+Conclusion
+----------
+Le CRS de la ressource source n'est pas confirmé. Aucun code EPSG ne peut être
+attribué de manière documentaire à la Topology téléchargée. Aucune reprojection
+ne doit être effectuée.
+
+Source officielle examinée
+---------------------------
+Portail national : data.gov.tn
+Jeu : TN-Découpage administratif de la Tunisie
+Ressource : 01b6fc4a-e490-451c-b932-96e63b4aa7e6
+URL : https://catalog.data.gov.tn/dataset/tn-decoupage-administratif-de-la-tunisie/resource/01b6fc4a-e490-451c-b932-96e63b4aa7e6
+Date de dernière modification indiquée par l'API : 2025-03-11 20:31:41 UTC.
+
+Métadonnées vérifiées
+---------------------
+L'API CKAN `resource_show` indique :
+- format : GeoJSON ;
+- mimetype : application/json ;
+- taille : 514802 octets ;
+- description : « Découpage de la Tunisie par Délégations ».
+
+Cette réponse ne contient aucun champ `crs`, `epsg`, `projection`, `srs`, WKT,
+ou toute autre référence de système de coordonnées.
+
+Contenu technique réellement téléchargé
+---------------------------------------
+Le fichier `delegations_tunisie_officiel.geojson` est une Topology TopoJSON et
+non une FeatureCollection GeoJSON. Il contient `type: Topology`, `transform`
+(scale et translate), `objects` et `arcs`, mais aucun membre `crs`, `bbox` ou
+métadonnée de projection. La spécification TopoJSON impose une interprétation
+des positions comme x, y ; elle peut représenter aussi bien un CRS projeté
+qu'un CRS géographique et ne confirme donc pas le CRS de cette ressource.
+
+Après décodage conforme de la transform, l'emprise Nabeul est :
+- x : 10.327647 à 11.135671 ;
+- y : 36.363155 à 37.142405.
+
+Ces valeurs sont compatibles avec des degrés longitude/latitude en Tunisie,
+mais cette compatibilité est un indice technique, non une confirmation
+documentaire de WGS 84, OGC:CRS84 ou EPSG:4326.
+
+Pourquoi le GeoJSON extrait ne confirme pas le CRS source
+----------------------------------------------------------
+RFC 7946 définit le CRS par défaut des GeoJSON conformes comme WGS 84 avec
+ordre longitude/latitude (OGC:CRS84). Cette règle ne permet toutefois pas de
+déduire rétrospectivement le CRS de la Topology source, laquelle est distincte
+du format GeoJSON et ne documente pas sa référence spatiale. Le fichier
+`delegations_nabeul.geojson` conserve les valeurs converties ; il ne constitue
+pas une preuve documentaire de leur CRS source.
+
+Décision pour AccessFlow
+------------------------
+- CRS confirmé : non.
+- Code EPSG confirmé : aucun.
+- Reprojection : interdite à ce stade.
+- Carte thématique et distances : à différer jusqu'à confirmation du producteur.
+
+Élément requis pour lever la limite
+-----------------------------------
+Obtenir du producteur de la ressource une métadonnée explicite de CRS (code
+EPSG ou OGC), ou la couche originale accompagnée d'un fichier `.prj`, d'une
+description WKT/PROJJSON, ou d'une fiche technique qui lie explicitement la
+ressource à son système de référence.
+
+Références techniques consultées
+--------------------------------
+- API CKAN resource_show de data.gov.tn pour la ressource ci-dessus.
+- Spécification TopoJSON : https://github.com/topojson/topojson-specification
+- RFC 7946 (GeoJSON) : https://www.rfc-editor.org/rfc/rfc7946.html

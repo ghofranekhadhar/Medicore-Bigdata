@@ -1,0 +1,30 @@
+{
+  "date_execution": "2026-12-11",
+  "source": "simulation",
+  "run_id": "orientation-saturation-hammamet-001",
+  "scenario": "saturation-hammamet",
+  "evenements_produits": 70,
+  "arrivees": 70,
+  "departs": 0,
+  "mongodb_evenements": 70,
+  "redis_presents_total": 70,
+  "elasticsearch_instantanes": 64,
+  "hammamet_au_controle": {
+    "presents": 61,
+    "capacite_simulee": 40,
+    "occupation_pourcent": 152.5,
+    "statut": "sature",
+    "attente_estimee_min": 30
+  },
+  "recommandation_api": {
+    "alternative": "GROMBALIA",
+    "gain_attente_estime_min": 30,
+    "precision": "Voisinage administratif uniquement ; aucun GPS ni temps de trajet n'est calculé."
+  },
+  "cas_zero_centre": {
+    "el_mida_capacite": 0,
+    "el_mida_alternative": "MENZEL BOUZELFA",
+    "takelsa_capacite": 0,
+    "takelsa_alternative": "MENZEL BOUZELFA"
+  }
+}

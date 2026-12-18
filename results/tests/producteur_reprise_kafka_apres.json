@@ -1,0 +1,11 @@
+{
+  "source": "simulation",
+  "run_id": "sim-reprise-kafka-apres",
+  "topic": "accessflow.activite.v1",
+  "messages_envoyes": 20,
+  "debit_demande_messages_s": 20.0,
+  "debit_observe_messages_s": 19.98416271092343,
+  "duree_secondes": 1.0007924920000733,
+  "delegations_reference": 16,
+  "termine_utc": "2026-12-10T22:38:04.895555+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "title": "Indicateurs — Bandeau",
+    "description": "Indicateurs réels des 16 délégations du gouvernorat de Nabeul.",
+    "version": 1,
+    "visState": "{\"title\": \"Indicateurs — Bandeau\", \"type\": \"markdown\", \"params\": {\"fontSize\": 14, \"markdown\": \"# Indicateurs territoriaux de Nabeul\\n16 délégations, données réelles consolidées. Les valeurs non calculables restent absentes.\"}}",
+    "uiStateJSON": "{}",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\", \"filter\": [], \"query\": {\"language\": \"kuery\", \"query\": \"\"}}"
+    }
+  },
+  "references": [
+    {
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern",
+      "id": "1582a0a6-6b86-4de8-9731-fb137d27f380"
+    }
+  ]
+}

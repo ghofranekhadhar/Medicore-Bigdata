@@ -1,0 +1,17 @@
+RAPPORT D'INTÉGRATION DES INDICATEURS — DÉLÉGATIONS DE NABEUL
+================================================================
+
+Clé de jointure principale : Code_Delegation de la population, confirmé avec deleg_id de la couche géographique.
+Correspondance contrôlée : 1551–1566 dans la population = deleg_id 51–66 dans la source géographique.
+Lignes intégrées : 16.
+Codes administratifs uniques : 16.
+Délégations uniques : 16.
+Total population conservé : 863172.
+Total centres conservé : 93.
+Doublons de code : 0.
+Doublons de délégation : 0.
+Valeurs manquantes par colonne : Code delegation population=0; deleg_id source=0; adm_id source=0; hasc_2 source=0; Delegation=0; Nom delegation source=0; Population totale=0; Nombre de centres=0; Population par centre=2; Centres pour 10 000 habitants=0; % population de Nabeul=0; % centres de Nabeul=0.
+Population par centre à NA : 2 (attendu : 2, pour les délégations sans centre).
+Ratios contrôlés : population par centre et centres pour 10 000 habitants sont conformes aux valeurs recalculées.
+
+Limites : aucune géométrie n'est modifiée et aucun CRS n'est attribué. La table est prête pour une future jointure thématique, mais aucune carte ne doit être créée avant confirmation documentaire du CRS.

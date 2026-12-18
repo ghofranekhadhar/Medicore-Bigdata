@@ -1,0 +1,99 @@
+RAPPROCHEMENT DES CENTRES AVEC OVERPASS
+Éléments OSM bruts : 164
+Centres vérifiés : 0
+Les anciennes positions approximatives de localité sont supprimées.
+Le CRS des limites administratives reste non confirmé.
+
+- CSB-001 | CSB ANTI TUBERCULEUX NABEUL | aucune_correspondance_claire
+- CSB-002 | CSB CSNTRE DE NABEUL | aucune_correspondance_claire
+- CSB-003 | CSB SIDI ACHOUR | aucune_correspondance_claire
+- CSB-004 | CSB SIDI AMOR | aucune_correspondance_claire
+- CSB-005 | CSB DAR CHAABANE | aucune_correspondance_claire
+- CSB-006 | CSB BENI KHIAR | aucune_correspondance_claire
+- CSB-007 | CSB GHARDAYA | aucune_correspondance_claire
+- CSB-008 | CSB MATERNITE SOMAA | aucune_correspondance_claire
+- CSB-009 | S SOINS AIN KMICHA | aucune_correspondance_claire
+- CSB-010 | S SOINS DIAR BEN SALEM | aucune_correspondance_claire
+- CSB-011 | CSB B HEDI CHAKER (BOULAABA) | aucune_correspondance_claire
+- CSB-012 | CSB BOUJRIDA | aucune_correspondance_claire
+- CSB-013 | CSB DIAB EL HOJJEJ | aucune_correspondance_claire
+- CSB-014 | CSB GARAAT SASSI | aucune_correspondance_claire
+- CSB-015 | CSB TAZARKA | aucune_correspondance_claire
+- CSB-016 | KORBA | aucune_correspondance_claire
+- CSB-017 | S SOINS  BENI AYECHE | aucune_correspondance_claire
+- CSB-018 | S SOINS  BOULIDINE | aucune_correspondance_claire
+- CSB-019 | CSB DAMOUS | aucune_correspondance_claire
+- CSB-020 | CSB EL MIDA | aucune_correspondance_claire
+- CSB-021 | CSB EL OUIDIENNE | aucune_correspondance_claire
+- CSB-022 | CSB FARTOUNA | aucune_correspondance_claire
+- CSB-023 | CSB LEBNA | aucune_correspondance_claire
+- CSB-024 | CSB LEZDINE | aucune_correspondance_claire
+- CSB-025 | CSB MENZEL HORR | aucune_correspondance_claire
+- CSB-026 | CSB MENZEL TEMIME | aucune_correspondance_claire
+- CSB-027 | CSB OUM DHOUIL VILLAGE | aucune_correspondance_claire
+- CSB-028 | CSB OUM DHOUIL ZAOUAT | aucune_correspondance_claire
+- CSB-029 | CSB RAININE | aucune_correspondance_claire
+- CSB-030 | CSB SIDI ABDELMOUNEM | aucune_correspondance_claire
+- CSB-031 | CSB SOUDENE | aucune_correspondance_claire
+- CSB-032 | S SOINS BOUDOUKHANE | aucune_correspondance_claire
+- CSB-033 | S SOINS EL GOMBAR | aucune_correspondance_claire
+- CSB-034 | S SOINS GARSOULINE | aucune_correspondance_claire
+- CSB-035 | S SOINS SKALBA | aucune_correspondance_claire
+- CSB-036 | CSB AZMOUR | aucune_correspondance_claire
+- CSB-037 | CSB MELLOUL | aucune_correspondance_claire
+- CSB-038 | CSB OUED EL KHATEF | aucune_correspondance_claire
+- CSB-039 | KELIBIA | aucune_correspondance_claire
+- CSB-040 | S SOINS  KELIBIA PLAGE | aucune_correspondance_claire
+- CSB-041 | S SOINS MENZEL BRAHIM | aucune_correspondance_claire
+- CSB-042 | CSB DAR ALLOUCHE | aucune_correspondance_claire
+- CSB-043 | CSB HAMMAM GHZAZ | aucune_correspondance_claire
+- CSB-044 | S SOINS HAMAM JEBLI | aucune_correspondance_claire
+- CSB-045 | BOUKRISS | aucune_correspondance_claire
+- CSB-046 | CSB SAHEB DJEBEL | aucune_correspondance_claire
+- CSB-047 | CSB ZAOUIET EL MAGAIEZ | aucune_correspondance_claire
+- CSB-048 | EL HAOUARIA | aucune_correspondance_claire
+- CSB-049 | EL HAOUARIA | aucune_correspondance_claire
+- CSB-050 | S SOINS ABENE | aucune_correspondance_claire
+- CSB-051 | S SOINS SIDI HASSOUN | aucune_correspondance_claire
+- CSB-052 | SIDI MADHKOUR | aucune_correspondance_claire
+- CSB-053 | TAZOGHRANE | aucune_correspondance_claire
+- CSB-054 | CSB BIR MROUA | aucune_correspondance_claire
+- CSB-055 | CSB BOUCHARRAY | aucune_correspondance_claire
+- CSB-056 | CSB DOUALA | aucune_correspondance_claire
+- CSB-057 | CSB OUED LAABID | aucune_correspondance_claire
+- CSB-058 | S SOINS  BADDAR | aucune_correspondance_claire
+- CSB-059 | S SOINS  BERAKCHA | aucune_correspondance_claire
+- CSB-060 | S SOINS BIR JANETTE | aucune_correspondance_claire
+- CSB-061 | S SOINS BRIDJ | aucune_correspondance_claire
+- CSB-062 | S SOINS  CHERIFETTE | aucune_correspondance_claire
+- CSB-063 | S SOINS  MRAISSA | aucune_correspondance_claire
+- CSB-064 | S SOINS  ZENGOU | aucune_correspondance_claire
+- CSB-065 | SOLIMAN | aucune_correspondance_claire
+- CSB-066 | CSB ERRAHMA | aucune_correspondance_claire
+- CSB-067 | MENZEL BOUZELFA | aucune_correspondance_claire
+- CSB-068 | S SOINS  MENZEL BOUZELFA | aucune_correspondance_claire
+- CSB-069 | BENI KHALLED | aucune_correspondance_claire
+- CSB-070 | CSB BIR DRASSEN | aucune_correspondance_claire
+- CSB-071 | CSB AIN TBORNOUK | aucune_correspondance_claire
+- CSB-072 | CSB EZZOUHOUR | aucune_correspondance_claire
+- CSB-073 | CSB FONDOUK JDID | aucune_correspondance_claire
+- CSB-074 | CSB KHANGUET HAJEJ | aucune_correspondance_claire
+- CSB-075 | CSB NIANOU | aucune_correspondance_claire
+- CSB-076 | CSB TURKI | aucune_correspondance_claire
+- CSB-077 | GROMBALIA | aucune_correspondance_claire
+- CSB-078 | S SOINS BEL HASSEN | aucune_correspondance_claire
+- CSB-079 | S SOINS SAMMECHE | aucune_correspondance_claire
+- CSB-080 | S SOINS SELTENE | aucune_correspondance_claire
+- CSB-081 | BOUARGOUB | aucune_correspondance_claire
+- CSB-082 | CSB BELLI | aucune_correspondance_claire
+- CSB-083 | CSB BOUARGOUB | aucune_correspondance_claire
+- CSB-084 | CSB SIDI DHAHER | aucune_correspondance_claire
+- CSB-085 | S SOINS BENI WAIEL | aucune_correspondance_claire
+- CSB-086 | S SOINS BORJ HFAIEDH | aucune_correspondance_claire
+- CSB-087 | S SOINS KHARROUBA | aucune_correspondance_claire
+- CSB-088 | S SOINS MACHROUHA | aucune_correspondance_claire
+- CSB-089 | CSB BIR BOUREGBA | aucune_correspondance_claire
+- CSB-090 | CSB LATRACH | aucune_correspondance_claire
+- CSB-091 | CSB MAT HAMMAMET | aucune_correspondance_claire
+- CSB-092 | CSB SIDI JEDIDI | aucune_correspondance_claire
+- CSB-093 | S SOINS HAMMAM JEDIDI | aucune_correspondance_claire

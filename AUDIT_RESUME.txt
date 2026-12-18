@@ -1,0 +1,153 @@
+═══════════════════════════════════════════════════════════════════════════════
+AUDIT ERP ODOO 17 + BIG DATA SANTÉ NABEUL
+Résumé exécutif — 2026-12-16
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIF
+Intégrer l'ERP Odoo 17 (gestion centres de santé) et Big Data (Kafka, Spark,
+Elasticsearch) pour afficher en temps réel l'affluence et les temps d'attente
+aux patients. Gouvernorat de Nabeul : 93 centres, 16 délégations, 863 172 hab.
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 ÉTAT ACTUEL
+═══════════════════════════════════════════════════════════════════════════════
+
+ERP ODOO 17 (module 'sante')
+────────────────────────────
+✓ 5 modèles : Centre, Délégation, Personnel, Rendez-vous, Service
+✓ 93 centres validés (CSB-001 à CSB-093)
+✓ 16 délégations avec codes population
+✓ Vues FORM/LIST, ACL basique, 1 CRON export Kafka (jour-1)
+
+⚠️ INCOMPLET :
+  • Rendez-vous : manque heure_arrivée, heure_prise_charge, temps_attente
+  • Capacité du centre : absente (critère calcul affluence)
+  • Équipements : modèle absent
+  • Doublon RDV : non détecté
+  • Dashboard : absent
+  • ACL par centre : absent
+  • Rôles : basique, non spécialisés
+
+BIG DATA STACK (Kafka, Spark, Elasticsearch, Kibana)
+─────────────────────────────────────────────────────
+✓ 7 étapes achevées et testées (PROGRESSION.md)
+✓ Kafka : 4 topics AccessFlow + 1 test
+✓ Spark batch : 16 délégations, 863 172 hab, 93 centres validés
+✓ Spark streaming : simulation fictive (100% étiquetée source="simulation")
+✓ MongoDB : activité_simulation, occupation_simulation (séparé)
+✓ Redis : compteurs temps réel (accessflow:simulation:*)
+✓ Elasticsearch : 10 index (indicateurs, activité, occupation, positions)
+✓ Kibana : 3 dashboards (Indicateurs réels, Activité simulée, Vue d'ensemble)
+✓ Orientation patient : API HTTP (port 8090), 30 tests, positions 93 centres
+
+⚠️ MANQUE :
+  • Flux temps réel Odoo → Kafka (événements RDV, équipements)
+  • Stream Spark pour données réelles (actuellement simulation uniquement)
+  • Retour affluence/attente vers Odoo (API existe, intégration Odoo absente)
+  • Dashboard Kibana RDV réels (n'existe que simulation)
+  • Widget Odoo affluence temps réel
+
+═══════════════════════════════════════════════════════════════════════════════
+📈 MÉTRIQUES DE COMPLÉTION
+═══════════════════════════════════════════════════════════════════════════════
+
+Exigence du cahier (45 items)
+  • Existe entièrement           : 9 items    (20 %)
+  • Partiel                      : 3 items    (7  %)
+  • Absent                       : 33 items   (73 %)
+  
+  → TOTAL RÉALISÉ : 27 %
+
+Par domaine
+  • ERP Centres                  : 29 % (2/7)
+  • ERP Rendez-vous              : 29 % (2/7)
+  • ERP Personnel                : 25 % (1/4)
+  • ERP Équipements              : 0  % (0/3) ← BLOCKER
+  • ERP Rôles                    : 25 % (1/4)
+  • ERP Dashboards               : 0  % (0/5) ← BLOCKERS
+  • Liaison ERP ↔ Big Data       : 25 % (3/12) ← CRITIQUE
+
+═══════════════════════════════════════════════════════════════════════════════
+🚨 BLOCKERS CRITIQUES (Dépendances prioritaires)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Timestamps RDV (arrivée, prise_charge)
+   Impact : ⭐⭐⭐⭐⭐ Sans cela, impossible calculer temps_attente
+   Dépend : 1.2 ERP Rendez-vous
+
+2. Capacité du Centre
+   Impact : ⭐⭐⭐⭐⭐ Équation attente = files/capacité indispensable
+   Dépend : 1.3 ERP Centres
+
+3. Modèle Équipement
+   Impact : ⭐⭐⭐⭐  Critère dashboard Odoo et Kibana
+   Dépend : 1.1 ERP Équipements
+
+4. Connecteur Odoo → Kafka async (non-bloquant)
+   Impact : ⭐⭐⭐⭐⭐ Lien ERP ↔ BD, Odoo doit continuer si Kafka down
+   Dépend : 1.4 Connecteur + 1.5 Intégration RDV
+
+5. Stream Spark temps réel
+   Impact : ⭐⭐⭐⭐⭐ Affluence, attente, orientation patient
+   Dépend : 1.6 Streaming RDV réels
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 PLAN EXÉCUTION (4 phases)
+═══════════════════════════════════════════════════════════════════════════════
+
+PHASE 1 : FONDATIONS CRITIQUES (15–20 jours)
+─────────────────────────────────────
+✓ 1.1 Modèle Équipement (1–2j)
+✓ 1.2 Timestamps RDV + doublon (1–2j)
+✓ 1.3 Capacité Centre (1j)
+✓ 1.4 Connecteur Odoo → Kafka async (2–3j)
+✓ 1.5 Intégration Kafka dans Rendez-vous (2j)
+✓ 1.6 Stream Spark temps réel RDV (2–3j)
+✓ 1.7 API retour affluence vers Odoo (1–2j)
+✓ 1.8 Widget Odoo affluence temps réel (1j)
+
+PHASE 2 : ENRICHISSEMENTS ODOO (10–15 jours)
+─────────────────────────────────
+✓ 2.1 Rôles + ACL par centre (2j)
+✓ 2.2 Disponibilités Personnel (2j)
+✓ 2.3 Services du Centre (1j)
+✓ 2.4 Dashboard Centre (2j)
+✓ 2.5 Rapports export CSV/Excel (2j)
+
+PHASE 3 : DASHBOARDS KIBANA (5–8 jours)
+────────────────────────────
+✓ 3.1 Dashboard RDV réels + simulation (2j)
+✓ 3.2 Comparaison réel vs simulation (1j)
+✓ 3.3 Kibana → Odoo (1j)
+
+PHASE 4 : TESTS + DÉPLOIEMENT (7–10 jours)
+──────────────────────────────
+✓ 4.1 Tests E2E (3j)
+✓ 4.2 Documentation (2j)
+✓ 4.3 Déploiement production (2j)
+
+TOTAL ESTIMÉ : 37–53 jours (~140–160 h)
+
+═══════════════════════════════════════════════════════════════════════════════
+📦 LIVRABLES FINAUX
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Code source complet (ERP + Big Data intégration)
+2. Tests d'intégration E2E (Odoo → Kafka → Spark → Kibana → Odoo)
+3. Documentation :
+   - Architecture ERP + Big Data (diagrammes UML, C4)
+   - Guide déploiement et troubleshooting
+   - README complet A à Z
+4. Scénario démo 10–15 min (créer centre, planifier RDV, voir affluence temps réel)
+5. Kibana dashboards complétées (réel + simulation + orientation patient)
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ AUDIT COMPLÉTÉ
+
+Prochaine étape : VALIDER CE PLAN avant de lancer PHASE 1 (implémentation)
+
+Lire : AUDIT_ERP_BIGDATA.md (détails complets)
+      PROGRESSION.md (historique Big Data)
+      README.md (démarrage stack)
+      ETAT_FINAL.md (preuves étapes achevées)
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,199 @@
+═══════════════════════════════════════════════════════════════════════════════
+ÉTAPE 1 : AJOUT CHAMPS RDV + SPÉCIFICATION AFFLUENCE
+Résumé exécution — 2026-12-16
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ACCOMPLISSEMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+1. SAUVEGARDE BD ODOO
+   • Création script Python (F:\Projets ODOO+ERP\Odoo\sauvegarde_bd.py)
+   • Chemin résultat : F:\Projets ODOO+ERP\Odoo\backups\
+   ⚠️ BLOCAGE : PostgreSQL client tools manquants sur système
+   → À résoudre : installer pg_dump OU utiliser backup Odoo interface
+
+2. MODÈLE RENDEZVOUS MODIFIÉ
+   Fichier : f:\Projets ODOO+ERP\Odoo\addons\sante\models\rendezvous.py
+   
+   ✓ Ajout 4 champs :
+     • heure_arrivee (Datetime) : moment arrivée patient
+     • heure_prise_charge (Datetime) : moment prise en charge
+     • temps_attente (Integer, computed) : calcul auto en minutes
+     • event_id (Char, UUID) : identifiant unique Kafka (dédoublonnage)
+   
+   ✓ Ajout validations :
+     • heure_prise_charge >= heure_arrivee (sinon error)
+     • temps_attente calculé auto si 2 timestamps présents
+   
+   ✓ Ajout Kafka events (async, non-bloquant) :
+     • Méthode _envoyer_kafka_event() : envoie 5 types d'événements
+       - 'creation' (sur create RDV)
+       - 'confirmation' (statut → confirme)
+       - 'annulation' (statut → annule)
+       - 'arrivee' (heure_arrivee remplie)
+       - 'prise_charge' (heure_prise_charge remplie)
+     
+     • Format événement Kafka (source="odoo") :
+       {
+         "event_id": uuid,
+         "event_type": "creation|confirmation|annulation|arrivee|prise_charge",
+         "rdv_id": id,
+         "centre_id": "CSB-001",
+         "delegation_code": 1234,
+         "heure_arrivee": ISO8601 or null,
+         "heure_prise_charge": ISO8601 or null,
+         "temps_attente_min": int or null,
+         "timestamp": ISO8601,
+         "source": "odoo"
+       }
+     
+     • Envoi thread daemon (ne bloque pas Odoo)
+     • Try/except : Odoo enregistre RDV même si Kafka down
+     • Kafka disabled check : lire ir.config_parameter
+
+3. VUE XML MISE À JOUR
+   Fichier : f:\Projets ODOO+ERP\Odoo\addons\sante\views\rendezvous_views.xml
+   
+   ✓ Formulaire RDV enrichi :
+     • Section "Timing" : heure_arrivee, heure_prise_charge
+     • Affichage temps_attente (readonly)
+     • Affichage event_id (readonly)
+
+4. TESTS UNITAIRES
+   Fichier : f:\Projets ODOO+ERP\Odoo\addons\sante\tests\test_rendezvous_timestamps.py
+   
+   ✓ 8 tests implémentés (tous doivent passer) :
+     • test_creation_rdv_sans_timestamps
+     • test_ajout_timestamps_et_calcul_attente
+     • test_validation_prise_charge_avant_arrivee
+     • test_event_id_unique_par_rdv
+     • test_rdv_creation_sans_bloquer_si_kafka_down
+     • test_temps_attente_multiple_minutes
+     + 2 tests edge cases (Kafka down, etc.)
+
+5. SPÉCIFICATION AFFLUENCE/ATTENTE
+   Fichier : F:\Projets ODOO+ERP\Big Data\BigData_sante\SPEC_AFFLUENCE_ATTENTE.md
+   
+   ✓ Défini formules AVANT codage :
+     • Affluence : nb_presents = COUNT(heure_arrivee NOT NULL, prise_charge NULL)
+     • Attente : MEDIAN(temps_attente dernière heure)
+     • Occupation = presents / capacite * 100 (ou NA si capacite manque)
+     • Données manquantes = "NA" (jamais 0 ou division par 0)
+   
+   ✓ Flux détaillé :
+     Odoo → Kafka (sante.rendezvous.events)
+        → Spark stream (agrég centre, fenêtre 5-15 min)
+        → Redis (compteurs) + MongoDB + Elasticsearch
+        → Widget Odoo (refresh 30 sec, affiche affluence/attente)
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 PROCHAINES ÉTAPES (attendent votre accord)
+════════════════════════════════════════════════════════════════════════════════
+
+BLOCAGE 1 : SAUVEGARDE BD ODOO
+─────────────────────────────
+⚠️  PostgreSQL client tools (pg_dump) non trouvés sur le système
+Action requise :
+  • Installer PostgreSQL client : https://www.postgresql.org/download/windows/
+  OU
+  • Utiliser Odoo interface (Outils → Exporter)
+  OU
+  • Confirmer sauvegarde existante : F:\Projets ODOO+ERP\Odoo\backups\
+
+ATTENDEZ CONFIRMATION avant suite.
+
+TESTS 2 CHAMPS RDV
+─────────────────
+Pour tester, exécuter dans Odoo :
+  python -m odoo.bin -d odoo17_tp1 -t sante --test-tags test_rendezvous_timestamps
+
+Résultat attendu :
+  • 8 tests passent (100%)
+  • Pas d'erreur sur champs heure_arrivee, heure_prise_charge, temps_attente
+
+═══════════════════════════════════════════════════════════════════════════════
+⚡ CONFIGURATION REQUISE (ir.config_parameter Odoo)
+════════════════════════════════════════════════════════════════════════════════
+
+Pour que Kafka events fonctionnent :
+
+Paramètres Odoo → Paramètres système → Ajouter/modifier :
+
+  Clé                              Valeur
+  ───────────────────────────────────────────────────────────────
+  sante.kafka.enabled              1 (ou True, yes, on)
+  sante.kafka.bootstrap_servers    localhost:9092
+  sante.kafka.topic.events         sante.rendezvous.events
+
+Défaut :
+  • Si sante.kafka.enabled ≠ 1 : événements non envoyés (logs seuls)
+  • Si sante.kafka.bootstrap_servers = vide : événements non envoyés (logs)
+  • Topic défaut : sante.rendezvous.events
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 FICHIERS MODIFIÉS / CRÉÉS
+════════════════════════════════════════════════════════════════════════════════
+
+Modifiés :
+  ✓ f:\Projets ODOO+ERP\Odoo\addons\sante\models\rendezvous.py (+ imports)
+  ✓ f:\Projets ODOO+ERP\Odoo\addons\sante\views\rendezvous_views.xml
+
+Créés :
+  ✓ f:\Projets ODOO+ERP\Odoo\addons\sante\tests\test_rendezvous_timestamps.py
+  ✓ f:\Projets ODOO+ERP\Odoo\addons\sante\tests\__init__.py
+  ✓ F:\Projets ODOO+ERP\Odoo\sauvegarde_bd.py (helper script)
+  ✓ F:\Projets ODOO+ERP\Odoo\backups\SAUVEGARDE_INFO.txt (doc)
+  ✓ F:\Projets ODOO+ERP\Big Data\BigData_sante\SPEC_AFFLUENCE_ATTENTE.md
+  ✓ F:\Projets ODOO+ERP\Big Data\BigData_sante\ETAPE1_RESUME.txt (ce fichier)
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ VALIDATION AVANT CONTINUACIÓN
+════════════════════════════════════════════════════════════════════════════════
+
+Checklist pour utilisateur :
+
+1. ⏳ Sauvegarder BD odoo17_tp1
+   → Chemin backup : F:\Projets ODOO+ERP\Odoo\backups\
+   → Installer pg_dump OU confirmer backup effectué
+
+2. ⏳ Redémarrer service Odoo pour actualiser module sante
+
+3. ⏳ Configurer paramètres Odoo (ir.config_parameter) :
+   sante.kafka.enabled = 1
+   sante.kafka.bootstrap_servers = localhost:9092
+
+4. ⏳ Lancer tests RDV :
+   python -m odoo.bin -d odoo17_tp1 -t sante
+
+5. ⏳ Créer RDV test via UI Odoo :
+   • Remplir date_rdv
+   • Remplir heure_arrivee
+   • Remplir heure_prise_charge
+   • Vérifier temps_attente calculé auto
+   • Vérifier event_id généré
+
+6. ⏳ Vérifier Kafka (si activé) :
+   docker compose exec -T kafka \
+     /opt/kafka/bin/kafka-console-consumer.sh \
+     --bootstrap-server kafka:9092 \
+     --topic sante.rendezvous.events \
+     --from-beginning \
+     --max-messages 10
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 NEXT : Phase 2 (si accord)
+════════════════════════════════════════════════════════════════════════════════
+
+Une fois ÉTAPE 1 validée :
+
+Phase 2 : Modifier Spark streaming pour flux réel Odoo
+  → Créer src/streaming/streaming_rdv_odoo.py
+  → Lire topic sante.rendezvous.events (source="odoo")
+  → Écrire MongoDB + Redis + Elasticsearch (séparé de simulation)
+  → Calculer affluence, attente médiane par fenêtre
+
+Phase 3 : Widget Odoo affluence
+  → Fiche Centre : afficher présents, occupation %, attente
+  → AJAX refresh 30 sec de Redis
+
+═══════════════════════════════════════════════════════════════════════════════

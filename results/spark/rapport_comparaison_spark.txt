@@ -1,0 +1,28 @@
+ACCESSFLOW — Contrôle batch PySpark des indicateurs territoriaux
+====================================================================
+Date UTC : 2026-12-10T22:54:17.984999+00:00
+Source lue (sans modification) : /home/jovyan/work/results/geographie/indicateurs_delegations.csv
+Méthode : lecture du CSV validé par Python, recalcul indépendant des ratios dans Spark.
+Aucune donnée géographique, coordonnée GPS, distance ni donnée simulée n'est utilisée.
+
+Résultats Spark :
+- Délégations : 16
+- Codes administratifs distincts : 16
+- Population totale : 863172
+- Nombre de centres : 93
+- Délégations sans centre : 2
+- NA population par centre conservés : 2
+- Écarts population par centre : 0
+- Écarts centres pour 10 000 habitants : 0
+
+Validations :
+- [OK] 16 délégations
+- [OK] codes administratifs uniques
+- [OK] population totale = 863 172
+- [OK] nombre de centres = 93
+- [OK] NA population par centre conservés
+- [OK] écarts population par centre = 0
+- [OK] écarts centres pour 10 000 habitants = 0
+
+Temps d'exécution mesuré : 8.764 seconde(s)
+Statut final : VALIDÉ

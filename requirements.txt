@@ -1,0 +1,9 @@
+# Dépendances prévues pour les scripts exécutés dans le conteneur Spark.
+# Elles ne sont pas installées sur l'hôte par cette étape.
+pyspark
+kafka-python==3.0.13
+pymongo
+redis
+elasticsearch
+pandas
+pytest

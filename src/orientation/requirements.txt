@@ -1,0 +1,5 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pymongo==4.20.2
+redis==8.2.0
+pytest==8.3.4

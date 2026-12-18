@@ -1,0 +1,2229 @@
+{
+  "source": "OpenStreetMap/Overpass",
+  "server": "https://overpass-api.de/api/interpreter",
+  "date": "2026-12-11",
+  "query": "[out:json][timeout:90];\n(\n  nwr[\"amenity\"~\"^(clinic|doctors|hospital)$\"](36.363155,10.327647,37.142405,11.135671);\n  nwr[\"healthcare\"](36.363155,10.327647,37.142405,11.135671);\n);\nout center tags;",
+  "elements": [
+    {
+      "type": "node",
+      "id": 1037033028,
+      "lat": 36.8822461,
+      "lon": 10.332159,
+      "tags": {
+        "addr:city": "المرسى",
+        "addr:postcode": "2078",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الملولي",
+        "name:ar": "صيدلية الملولي",
+        "name:fr": "Pharmacie Mellouli"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1037097927,
+      "lat": 36.8843537,
+      "lon": 10.3307558,
+      "tags": {
+        "addr:city": "المرسى",
+        "addr:city:ar": "المرسى",
+        "addr:postcode": "2070",
+        "amenity": "dentist",
+        "healthcare": "dentist",
+        "name": "Group Practice Dr. Chaïbi & Dr. Ben Mansour"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1347312494,
+      "lat": 37.0184971,
+      "lon": 10.9448741,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1863743345,
+      "lat": 36.4530486,
+      "lon": 10.7326543,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1868442724,
+      "lat": 36.4724149,
+      "lon": 10.7845204,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Menchya"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1868442728,
+      "lat": 36.4663562,
+      "lon": 10.7769874,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie de nuit Béni Khiar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1868442731,
+      "lat": 36.468268,
+      "lon": 10.7792954,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Phytotherapie"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1868442734,
+      "lat": 36.4702494,
+      "lon": 10.7821294,
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Pharmacie Principale",
+        "brand:wikidata": "Q1547749",
+        "brand:wikipedia": "fr:PP Holding Group",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Principale"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1918816546,
+      "lat": 36.7056336,
+      "lon": 10.4104885,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2026251636,
+      "lat": 36.7102835,
+      "lon": 10.3766497,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "no",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الليل",
+        "name:ar": "صيدلية الليل",
+        "name:fr": "Pharmacie de Nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2026252923,
+      "lat": 36.7133197,
+      "lon": 10.368799,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3348678624,
+      "lat": 36.8793718,
+      "lon": 10.3278564,
+      "tags": {
+        "addr:city": "المرسى",
+        "addr:city:ar": "المرسى",
+        "addr:housenumber": "1",
+        "addr:street": "Rue Essaada",
+        "addr:street:fr": "Rue Essaada",
+        "amenity": "doctors",
+        "name": "Docteur Nabil Hanayen",
+        "note": "Cabinet du Docteur Nabil Hanayen Gynécologue - obstétricien"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3616544464,
+      "lat": 36.8474258,
+      "lon": 11.090643,
+      "tags": {
+        "addr:city": "قليبية",
+        "addr:street": "شارع ابن خلدون",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "صيدلية بن حديد",
+        "name:ar": "صيدلية بن حديد"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3636048490,
+      "lat": 36.8462363,
+      "lon": 11.0871805,
+      "tags": {
+        "addr:city": "قليبية",
+        "addr:street": "شارع الحبيب بورقيبة",
+        "addr:street:ar": "شارع الحبيب بورقيبة",
+        "amenity": "pharmacy",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "صيدلية بوفايد",
+        "name:ar": "صيدلية بوفايد",
+        "operator": "عبد القادر بوفايد",
+        "operator:fr": "AbdelKader Boufaied"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3765564784,
+      "lat": 36.6931169,
+      "lon": 10.4895918,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الليل",
+        "name:ar": "صيدلية الليل",
+        "name:fr": "Pharmacie de nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3767244569,
+      "lat": 36.6940271,
+      "lon": 10.4920554,
+      "tags": {
+        "addr:city": "سليمان",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الحداد",
+        "name:ar": "صيدلية الحداد",
+        "name:fr": "Pharmacie Haddad"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3767262662,
+      "lat": 36.6970082,
+      "lon": 10.491419,
+      "tags": {
+        "addr:city": "سليمان",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "صيدلية عزيز سعاد",
+        "name:ar": "صيدلية عزيز سعاد",
+        "name:fr": "Pharmacie Azaiez Souad"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3767287764,
+      "lat": 36.7017654,
+      "lon": 10.4886637,
+      "tags": {
+        "addr:city": "سليمان",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "صيدلية هويم نويهض",
+        "name:ar": "صيدلية هويم نويهض",
+        "name:fr": "Pharmacie Houyem Nouihed"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3767295366,
+      "lat": 36.6994054,
+      "lon": 10.4905032,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3823377571,
+      "lat": 36.8478816,
+      "lon": 11.0864975,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "الدكتورة زينب الجنحاني باشا اختصاص طب الاطفال",
+        "name:ar": "الدكتورة زينب الجنحاني باشا اختصاص طب الاطفال",
+        "name:fr": "Docteur Jenhani Bacha Zaineb Pediatre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3823437388,
+      "lat": 36.8476063,
+      "lon": 11.0908774,
+      "tags": {
+        "healthcare": "laboratory",
+        "name": "مخبر التحاليل الطبية",
+        "name:ar": "مخبر التحاليل الطبية",
+        "name:fr": "Laboratoire d'analyses medicales",
+        "operator": "الدكتور المنصف بوعائشة",
+        "operator:fr": "Docteur Bouaicha Moncef",
+        "phone": "+216 72 296 760"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3823447745,
+      "lat": 36.8489177,
+      "lon": 11.0976566,
+      "tags": {
+        "addr:city": "قليبية",
+        "addr:housenumber": "152",
+        "amenity": "pharmacy",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "صيدلية السليتي",
+        "name:ar": "صيدلية السليتي",
+        "name:fr": "Siliti",
+        "operator": "محسن السليتي",
+        "operator:fr": "Sliti Mohsen",
+        "phone": "+216 72 296 933"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3876470076,
+      "lat": 36.7042665,
+      "lon": 10.407244,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Hafani Mouna"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3911352719,
+      "lat": 36.8499332,
+      "lon": 11.0893942,
+      "tags": {
+        "healthcare": "laboratory",
+        "name": "مخبر التحاليل الطبية",
+        "name:ar": "مخبر التحاليل الطبية",
+        "operator": "خميس الزواوي",
+        "phone": "+216 72 275 120;+216 72 275 212"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3911363537,
+      "lat": 36.8470209,
+      "lon": 11.0914502,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الليل",
+        "name:ar": "صيدلية الليل",
+        "operator": "Fethi Henia",
+        "operator:ar": "فتحي هنية"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3967148493,
+      "lat": 36.4551801,
+      "lon": 10.7332446,
+      "tags": {
+        "addr:city": "نابل",
+        "addr:city:ar": "نابل",
+        "amenity": "doctors",
+        "name": "الدكتور فريد بوسلامة اختصاص امراض الشرايين",
+        "name:ar": "الدكتور فريد بوسلامة اختصاص امراض الشرايين",
+        "phone": "+216 72 271 746"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3976767600,
+      "lat": 36.780159,
+      "lon": 10.9885636,
+      "tags": {
+        "addr:housenumber": "21",
+        "addr:street": "نهج عبد القادر زهيوة",
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "الدكتورة نبيهة الدرويش اختصاصية في امراض المعدة و الكبد و العذر و الكشف بالمنظار",
+        "name:ar": "الدكتورة نبيهة الدرويش اختصاصية في امراض المعدة و الكبد و العذر و الكشف بالمنظار",
+        "name:fr": "Nabiha Derwiche: Gastro-Enterologie, Endoscopie",
+        "phone": "+216 72 349 679;+216 72 346 705"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3976777915,
+      "lat": 37.0478891,
+      "lon": 11.0123645,
+      "tags": {
+        "amenity": "pharmacy",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "صيدلية مكرم المجيد",
+        "name:ar": "صيدلية مكرم المجيد"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3978701024,
+      "lat": 36.8535894,
+      "lon": 11.0924975,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "صيدلية بن ناصر",
+        "name:ar": "صيدلية بن ناصر",
+        "name:fr": "Ben Naceur"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4344157690,
+      "lat": 36.4533535,
+      "lon": 10.7342731,
+      "tags": {
+        "amenity": "doctors",
+        "name": "Gastli Pédiatre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4430592490,
+      "lat": 36.8527854,
+      "lon": 11.0933041,
+      "tags": {
+        "addr:housenumber": "39",
+        "addr:postcode": "8090",
+        "addr:street": "نهج ابن الجزار",
+        "amenity": "doctors",
+        "email": "asma_essouri@hotmail.fr",
+        "healthcare": "doctor",
+        "name": "أخصائية في أمراض الدماغ و الأعصاب",
+        "name:ar": "أخصائية في أمراض الدماغ و الأعصاب",
+        "name:en": "Neurologist",
+        "name:fr": "Neurologue",
+        "opening_hours": "Mo-Fr 08:30-05:00",
+        "phone": "+216 72 275 275"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4498535296,
+      "lat": 36.4530272,
+      "lon": 10.7352446,
+      "tags": {
+        "addr:housenumber": "49",
+        "addr:postcode": "8000",
+        "addr:street": "شارع الحبيب بورقيبة",
+        "addr:street:ar": "شارع الحبيب بورقيبة",
+        "amenity": "doctors",
+        "email": "wahibelasmi@hotmail.fr",
+        "internet_access": "wlan",
+        "name:fr": "Dr wahib el asmi ophtalmo",
+        "opening_hours": "Mo-Sa 09:00-19:00",
+        "phone": "+216 72 232 831"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4573969484,
+      "lat": 37.0498698,
+      "lon": 11.0120134,
+      "tags": {
+        "amenity": "pharmacy",
+        "drive_through": "no",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4729782891,
+      "lat": 36.8797894,
+      "lon": 10.3278772,
+      "tags": {
+        "addr:housenumber": "3",
+        "addr:postcode": "2078",
+        "addr:street": "Naceur Bey",
+        "amenity": "doctors",
+        "email": "raissi1984@hotmail.fr",
+        "internet_access": "wlan",
+        "name": "عيادة طب الأسنان دكتور محمد الرايسي و دكتورة مروى الشتيوي",
+        "name:ar": "عيادة طب الأسنان دكتور محمد الرايسي و دكتورة مروى الشتيوي",
+        "name:en": "Dental office Dr Mohamed Raïssi & Dr Maroua Chtioui",
+        "name:fr": "Cabinet de médecine dentaire Dr Mohamed Raïssi & Maroua Chtioui",
+        "opening_hours": "Mo-Sa 08:30-19:00",
+        "phone": "+216 71 748 195"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4809912126,
+      "lat": 36.7813112,
+      "lon": 10.9922885,
+      "tags": {
+        "addr:street": "شارع الحبيب بورقيبة",
+        "addr:street:ar": "شارع الحبيب بورقيبة",
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "أخصائي في تقويم العظام. والوخز بالابر",
+        "name:ar": "أخصائي في تقويم العظام. والوخز بالابر",
+        "name:fr": "Osteopathe. Acupuncteur"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5060924357,
+      "lat": 37.0492443,
+      "lon": 11.0121213,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5212977029,
+      "lat": 36.8710097,
+      "lon": 10.337448,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Taieb"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5271973522,
+      "lat": 36.5743303,
+      "lon": 10.8599044,
+      "tags": {
+        "addr:city": "قربة",
+        "addr:housenumber": "19",
+        "addr:postcode": "8070",
+        "addr:street": "نهج عقبة بن نافع",
+        "amenity": "doctors",
+        "email": "mouelhimed71@gmail.com",
+        "internet_access": "wlan",
+        "name": "خزانة تقويم العظام والوخز بالابر",
+        "name:ar": "خزانة تقويم العظام والوخز بالابر",
+        "name:fr": "Cabinet D'osteopathe ,Acupuncteure",
+        "opening_hours": "Mo-Sa 08:30-18:00",
+        "phone": "+216 72 384 703"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5494834901,
+      "lat": 36.8459256,
+      "lon": 11.0939165,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Ben Rhouma"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5551452897,
+      "lat": 36.8511828,
+      "lon": 11.0910236,
+      "tags": {
+        "addr:city": "قليبية",
+        "addr:street": "شارع علي بلهوان",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "صيدلية بن رجب",
+        "name:ar": "صيدلية بن رجب"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5551456831,
+      "lat": 36.9720888,
+      "lon": 11.0488791,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الانقليز",
+        "name:ar": "صيدلية الانقليز",
+        "operator": "محمد الانقليز"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5656072221,
+      "lat": 36.4540277,
+      "lon": 10.7305145,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "عمارة البرتقالة",
+        "name:ar": "عمارة البرتقالة"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5658334425,
+      "lat": 36.4546392,
+      "lon": 10.7319324,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "عيادة علاج طبيعي",
+        "name:ar": "عيادة علاج طبيعي"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5778893454,
+      "lat": 36.4007024,
+      "lon": 10.6124931,
+      "tags": {
+        "amenity": "clinic",
+        "name": "محل الشفاء",
+        "name:ar": "محل الشفاء",
+        "name:fr": "Infirmerie Echifa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6088859428,
+      "lat": 36.4503161,
+      "lon": 10.7246939,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Lassoued"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6164648859,
+      "lat": 36.4447472,
+      "lon": 10.7154408,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Les Jasmins"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6164648861,
+      "lat": 36.445521,
+      "lon": 10.7161032,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "Neapolis Orthopedie"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6164648862,
+      "lat": 36.4471326,
+      "lon": 10.7187324,
+      "tags": {
+        "amenity": "pharmacy",
+        "check_date": "2026-03-25",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Abida"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6164648871,
+      "lat": 36.4522159,
+      "lon": 10.730716,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الليل",
+        "name:ar": "صيدلية الليل",
+        "name:fr": "Pharmacie de nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6169398408,
+      "lat": 36.4479834,
+      "lon": 10.720732,
+      "tags": {
+        "healthcare": "rehabilitation",
+        "name": "Centre de kinésithérapie"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6171980527,
+      "lat": 36.4275002,
+      "lon": 10.673971,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Mrezka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6177368037,
+      "lat": 36.4515118,
+      "lon": 10.7358821,
+      "tags": {
+        "addr:city": "نابل",
+        "addr:postcode": "8000",
+        "addr:street": "شارع علي البلهوان",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Amine Salah",
+        "name:ar": "صيدلية أمين صالح",
+        "name:fr": "Pharmacie Amine Salah"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6193581376,
+      "lat": 36.4546792,
+      "lon": 10.7235677,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Ammar Aouatef"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6193581400,
+      "lat": 36.4564878,
+      "lon": 10.7319469,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Rguig"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6202229620,
+      "lat": 36.4502173,
+      "lon": 10.7313408,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Gasti"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6202229631,
+      "lat": 36.4529729,
+      "lon": 10.7347809,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Boughzala"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6219544099,
+      "lat": 36.4523892,
+      "lon": 10.7383237,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "Dr Memiche Fezzani Rym"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6228290128,
+      "lat": 36.4522031,
+      "lon": 10.7420543,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Rym Abderrazek"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6238751125,
+      "lat": 36.4539875,
+      "lon": 10.7424242,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Sabeur Karma"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6252317115,
+      "lat": 36.4523041,
+      "lon": 10.7467134,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "Educaro Nabeul"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6256539402,
+      "lat": 36.3984968,
+      "lon": 10.615798,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "pharmacie djedidi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6256539410,
+      "lat": 36.396729,
+      "lon": 10.6143902,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Ben debba"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6270405998,
+      "lat": 36.4260777,
+      "lon": 10.6701321,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Al-Yamama"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6274661523,
+      "lat": 36.4154333,
+      "lon": 10.6529456,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie BOUAOUINA Mohamed Aymen"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6274661541,
+      "lat": 36.407489,
+      "lon": 10.6375441,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Slaheddine Bouslama"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6287074329,
+      "lat": 36.4059043,
+      "lon": 10.5801701,
+      "tags": {
+        "amenity": "pharmacy",
+        "check_date": "2024-11-12",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Hachem Kanoun",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6296568507,
+      "lat": 36.3994935,
+      "lon": 10.6178043,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الليل",
+        "name:ar": "صيدلية الليل",
+        "name:fr": "Pharmacie de nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6297472060,
+      "lat": 36.399628,
+      "lon": 10.6122526,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Koubakji Nabiha"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6297475997,
+      "lat": 36.4060832,
+      "lon": 10.6124157,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Bechir Mohsen"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6297476002,
+      "lat": 36.4037709,
+      "lon": 10.6112214,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Ahmed Ammar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6297777066,
+      "lat": 36.4034481,
+      "lon": 10.6276385,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Drira"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6302382964,
+      "lat": 36.4580662,
+      "lon": 10.7469037,
+      "tags": {
+        "addr:city": "دار شعبان الفهري",
+        "addr:postcode": "8011",
+        "addr:street": "Avenue de la Paix",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Fatma Guiga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6318392120,
+      "lat": 36.574372,
+      "lon": 10.8589317,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Ben Jabeur"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6318392121,
+      "lat": 36.5746781,
+      "lon": 10.8590457,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie de Nuit - Ben Hmida"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6318392127,
+      "lat": 36.5772656,
+      "lon": 10.8612012,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "Cabinet Dentaire Dr. Safa Bouanen Ep Ben Othman"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6318392149,
+      "lat": 36.5784353,
+      "lon": 10.85878,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Faycal Garbaa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6322935081,
+      "lat": 36.3633967,
+      "lon": 10.5324129,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الليل",
+        "name:en": "Pharmacie de Nuit",
+        "name:fr": "Pharmacie de Nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6323176163,
+      "lat": 36.4067579,
+      "lon": 10.5611401,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Naâss"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6323176164,
+      "lat": 36.4050121,
+      "lon": 10.5616287,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Selima Souissi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6329687611,
+      "lat": 36.4017236,
+      "lon": 10.620489,
+      "tags": {
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Espace Santé",
+        "shop": "hairdresser"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6329687614,
+      "lat": 36.4019693,
+      "lon": 10.6211906,
+      "tags": {
+        "addr:street": "شارع التحرير",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Raies"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6336537574,
+      "lat": 36.4024285,
+      "lon": 10.6247636,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "TOPARAPHARM"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6336540310,
+      "lat": 36.4009759,
+      "lon": 10.6116451,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Mami Koubakji"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6337932862,
+      "lat": 36.5291173,
+      "lon": 10.5531385,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6339857688,
+      "lat": 36.4668702,
+      "lon": 10.8076152,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Adel Ben Romdhane"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6339857697,
+      "lat": 36.4643394,
+      "lon": 10.8071205,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie de nuit Chokri Ben Daamer صيدلية الليل",
+        "name:en": "Pharmacie de nuit Chokri Ben Daamer",
+        "name:fr": "Pharmacie de nuit Chokri Ben Daamer"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6339857710,
+      "lat": 36.4641574,
+      "lon": 10.7836369,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Zouaoui"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6348411333,
+      "lat": 36.7805162,
+      "lon": 10.9864383,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Sahmim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6348411345,
+      "lat": 36.7806648,
+      "lon": 10.9880487,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الليل",
+        "name:ar": "صيدلية الليل",
+        "name:fr": "Pharmacie de Nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6348411361,
+      "lat": 36.7832142,
+      "lon": 10.9891906,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Ben Sedrine"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6349732065,
+      "lat": 36.6011508,
+      "lon": 10.5005847,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Dabboubi Ramzi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6353072030,
+      "lat": 36.6840246,
+      "lon": 10.5783279,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie OUN HAYTHAM"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6353072032,
+      "lat": 36.6833224,
+      "lon": 10.5823116,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie De Nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6355520567,
+      "lat": 36.5456598,
+      "lon": 10.8370604,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الليل",
+        "name:ar": "صيدلية الليل",
+        "name:fr": "Pharmacie de nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6389530550,
+      "lat": 36.4689261,
+      "lon": 10.745968,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Lahmar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6389530889,
+      "lat": 36.4627581,
+      "lon": 10.7477234,
+      "tags": {
+        "addr:city": "دار شعبان الفهري",
+        "addr:postcode": "8011",
+        "addr:street": "شارع الحبيب بورقيبة",
+        "addr:street:ar": "شارع الحبيب بورقيبة",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie De Nuit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6551282150,
+      "lat": 36.4050117,
+      "lon": 10.5640359,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6632831885,
+      "lat": 36.4060455,
+      "lon": 10.5606499,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7062677729,
+      "lat": 36.6932304,
+      "lon": 10.4894786,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Centre de Radiologie"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7618795071,
+      "lat": 36.4617963,
+      "lon": 10.7475298,
+      "tags": {
+        "addr:city": "دار شعبان الفهري",
+        "addr:postcode": "8011",
+        "addr:street": "شارع الحبيب بورقيبة",
+        "addr:street:ar": "شارع الحبيب بورقيبة",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Rouis Barka Monia"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7622241311,
+      "lat": 36.4641256,
+      "lon": 10.7476752,
+      "tags": {
+        "addr:city": "دار شعبان الفهري",
+        "addr:postcode": "8011",
+        "addr:street": "شارع الحبيب بورقيبة",
+        "addr:street:ar": "شارع الحبيب بورقيبة",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Mlika"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7631708521,
+      "lat": 36.4539508,
+      "lon": 10.7339392,
+      "tags": {
+        "addr:city": "نابل",
+        "addr:city:ar": "نابل",
+        "addr:postcode": "8000",
+        "addr:street": "Avenue Habib Thamer",
+        "healthcare": "laboratory",
+        "name": "Laboratoire d'analyses médicales"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7634968776,
+      "lat": 36.4518563,
+      "lon": 10.7351291,
+      "tags": {
+        "addr:city": "نابل",
+        "addr:postcode": "8000",
+        "addr:street": "شارع الحبيب بورقيبة",
+        "addr:street:ar": "شارع الحبيب بورقيبة",
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "healthcare:speciality": "ophthalmology",
+        "name": "Dr Wahib el Asmi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7635523118,
+      "lat": 36.4564431,
+      "lon": 10.7464941,
+      "tags": {
+        "addr:city": "دار شعبان الفهري",
+        "addr:postcode": "8011",
+        "addr:street": "شارع البيئة",
+        "addr:street:ar": "شارع البيئة",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Aida Aouinti"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7635643902,
+      "lat": 36.4548673,
+      "lon": 10.7433414,
+      "tags": {
+        "addr:city": "نابل",
+        "addr:city:ar": "نابل",
+        "addr:postcode": "8000",
+        "addr:street": "شارع البيئة",
+        "addr:street:ar": "شارع البيئة",
+        "healthcare": "physiotherapist",
+        "healthcare:speciality": "physiotherapy;kinesitherapy",
+        "name": "Centre de Kinésithérapie et de Rééducation fonctionnelle"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7648791539,
+      "lat": 36.4611262,
+      "lon": 10.7471763,
+      "tags": {
+        "addr:city": "دار شعبان الفهري",
+        "addr:housenumber": "40",
+        "addr:postcode": "8011",
+        "addr:street": "شارع الحبيب بورقيبة",
+        "addr:street:ar": "شارع الحبيب بورقيبة",
+        "healthcare": "physiotherapist",
+        "healthcare:speciality": "kinesitherapy",
+        "name": "Sana Ben Hmida",
+        "phone:mobile": "22627360"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7649076692,
+      "lat": 36.4602894,
+      "lon": 10.7474876,
+      "tags": {
+        "addr:city": "دار شعبان الفهري",
+        "addr:housenumber": "5",
+        "addr:postcode": "8011",
+        "addr:street": "نهج أزمور",
+        "addr:street:ar": "نهج أزمور",
+        "addr:street:fr": "Rue Azmour",
+        "healthcare": "physiotherapist",
+        "healthcare:speciality": "kinesitherapy",
+        "name": "Manel Ben Ishak"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7669485231,
+      "lat": 36.4660988,
+      "lon": 10.7477132,
+      "tags": {
+        "amenity": "doctors",
+        "name": "Dr Hatem Said"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7966222817,
+      "lat": 36.450657,
+      "lon": 10.7356077,
+      "tags": {
+        "addr:city": "نابل",
+        "addr:housenumber": "37",
+        "addr:postcode": "8000",
+        "addr:street": "شارع الحبيب بورقيبة",
+        "amenity": "hospital",
+        "healthcare": "doctor",
+        "healthcare:speciality": "general",
+        "name": "Immeuble City Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8488822777,
+      "lat": 36.4680179,
+      "lon": 10.7472075,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "CSB"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9008257830,
+      "lat": 36.8839007,
+      "lon": 10.3300834,
+      "tags": {
+        "addr:housenumber": "25",
+        "addr:street": "Rue Abdelhafidh El Mekki",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Imene Ezzine Ghannouchi",
+        "phone": "+216 71 748 574"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9026989974,
+      "lat": 36.8693081,
+      "lon": 10.3429057,
+      "tags": {
+        "addr:housenumber": "13",
+        "addr:street": "Avenue Habib Bourguiba",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie de Nuit Houissa",
+        "phone": "+216 71 740 985"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9026989975,
+      "lat": 36.8692003,
+      "lon": 10.3432737,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Bassem Miled",
+        "phone": "+216 71 741 214"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9872029103,
+      "lat": 36.8689009,
+      "lon": 10.3449096,
+      "tags": {
+        "amenity": "dentist",
+        "healthcare": "dentist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9872051811,
+      "lat": 36.8691722,
+      "lon": 10.3441601,
+      "tags": {
+        "addr:city": "سيدي بوسعيد",
+        "addr:housenumber": "10",
+        "amenity": "dentist",
+        "healthcare": "dentist",
+        "healthcare:speciality": "dentist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9885767569,
+      "lat": 36.8678985,
+      "lon": 10.3368973,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10694515824,
+      "lat": 36.3836533,
+      "lon": 10.5325998,
+      "tags": {
+        "healthcare": "yes",
+        "name": "مركز الصحة الاساسية بباجة"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11071105905,
+      "lat": 36.4470721,
+      "lon": 10.7285374,
+      "tags": {
+        "amenity": "clinic",
+        "name": "مركز الصحة الاساسية نيابوليس"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11073202705,
+      "lat": 36.6838436,
+      "lon": 10.8454292,
+      "tags": {
+        "amenity": "clinic",
+        "name": "مركز الصحة الاساسية بالحمادة و القرشين"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11073234650,
+      "lat": 36.6936073,
+      "lon": 10.3863997,
+      "tags": {
+        "healthcare": "yes",
+        "name": "مركز الصحة الأساسية ببرج السدرية"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11073609681,
+      "lat": 36.7039976,
+      "lon": 10.410302,
+      "tags": {
+        "healthcare": "yes",
+        "name": "المركز الصحي الوسيط بحي الرياض-سليمان"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11073650066,
+      "lat": 36.694608,
+      "lon": 10.4852129,
+      "tags": {
+        "healthcare": "yes",
+        "name": "مركز رعاية الأم والطفل بسليمان"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11074645697,
+      "lat": 36.9260159,
+      "lon": 10.8388503,
+      "tags": {
+        "healthcare": "yes",
+        "name": "مركز الصحة أساسي ببئر الجدي"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11074665374,
+      "lat": 36.9260257,
+      "lon": 10.8389339,
+      "tags": {
+        "healthcare": "yes",
+        "name": "مركز الصحة الأساسية ببئر الجدي de"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11074699477,
+      "lat": 36.8496878,
+      "lon": 10.8495308,
+      "tags": {
+        "healthcare": "yes",
+        "name": "مركز الصحة الأساسية بسيدي حسون"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11075312777,
+      "lat": 36.3868006,
+      "lon": 10.4820235,
+      "tags": {
+        "healthcare": "yes",
+        "name": "مركز رعاية الصحية الأساسية الدويخة"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11116744026,
+      "lat": 36.4672148,
+      "lon": 10.7474078,
+      "tags": {
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "pharmacie Hdoussa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11254908990,
+      "lat": 36.4620352,
+      "lon": 10.7472004,
+      "tags": {
+        "addr:city": "دار شعبان الفهري",
+        "addr:postcode": "8011",
+        "addr:street": "شارع حبيب بورقيبة",
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "healthcare:speciality": "general",
+        "name": "Dr Jerbi Najib",
+        "phone": "+216 72 361 099;+216 98 308 524"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13336705201,
+      "lat": 36.5745136,
+      "lon": 10.8589637,
+      "tags": {
+        "addr:postcode": "8070",
+        "healthcare": "laboratory",
+        "name": "Sonda Chtourou",
+        "opening_hours": "Mo-Sa 07:00-19:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13654737299,
+      "lat": 36.571769,
+      "lon": 10.8581143,
+      "tags": {
+        "addr:city": "قربة",
+        "addr:postcode": "8070",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Naoufel ben salah",
+        "operator": "Naoufel ben salah"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13654758740,
+      "lat": 36.5716809,
+      "lon": 10.8577464,
+      "tags": {
+        "addr:city": "قربة",
+        "addr:postcode": "8070",
+        "amenity": "dentist",
+        "healthcare": "dentist",
+        "healthcare:speciality": "dentist",
+        "name": "Cabinet Dentaire Dr Ben Jannet Feten",
+        "operator": "Dr Ben Jannet Feten"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13654777184,
+      "lat": 36.5789173,
+      "lon": 10.8586265,
+      "tags": {
+        "addr:city": "قربة",
+        "addr:postcode": "8070",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Faisal Garbaa",
+        "operator": "Faisal Garbaa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13654811428,
+      "lat": 36.5789377,
+      "lon": 10.8585996,
+      "tags": {
+        "addr:city": "قربة",
+        "addr:postcode": "8070",
+        "amenity": "dentist",
+        "healthcare": "dentist",
+        "healthcare:speciality": "dentist",
+        "name": "Cabinet Dr Fida Gueddana",
+        "operator": "Dr Fida Gueddana"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14267391288,
+      "lat": 36.7035891,
+      "lon": 10.4061595,
+      "tags": {
+        "addr:city": "Cité Erriadh",
+        "addr:postcode": "2084",
+        "amenity": "dentiste",
+        "description": "▫️Dentisterie esthétique ▫️Implantologie Numérique ▫️Orthodontie invisible ▫️ Blanchiment▫️Traitement canalaire avancé",
+        "email": "yaakoubimontaha09@gmail.com",
+        "healthcare": "dentist",
+        "healthcare:speciality": "dental_oral_maxillo_facial_surgery;▫️dentisterie_esthétique_▫️implantologie_numérique_▫️orthodontie_invisible_▫️_blanchiment▫️traitement_canalaire_avancé",
+        "level": "premier_étage",
+        "mobile": "+216 24 989 116",
+        "name": "Dentiste Dr Montaha Yaakoubi",
+        "opening_hours": "HORAIRES DE TRAVAIL أوقات العمل  Lundi → Vendredi الاثنين ← الجمعة 🕘 08h00 – 19h00  Samedi السبت 🕗 08h00 – 13h00",
+        "phone": "+216 99 706 020",
+        "short_name": "Dentiste"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14357662427,
+      "lat": 36.4699017,
+      "lon": 10.7812206,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 138741418,
+      "center": {
+        "lat": 36.8821144,
+        "lon": 10.3278397
+      },
+      "tags": {
+        "addr:city": "المرسى",
+        "addr:city:ar": "المرسى",
+        "addr:housenumber": "5",
+        "addr:postcode": "2078",
+        "addr:street": "نهج 13 أوت 1956",
+        "addr:street:ar": "نهج 13 أوت 1956",
+        "addr:street:fr": "Rue du 13 Août 1956",
+        "amenity": "pharmacy",
+        "building": "yes",
+        "dispensing": "no",
+        "healthcare": "pharmacy",
+        "name": "Pharmacie Belkhodja LAOUITI"
+      }
+    },
+    {
+      "type": "way",
+      "id": 176163176,
+      "center": {
+        "lat": 36.4375144,
+        "lon": 10.6740705
+      },
+      "tags": {
+        "addr:city": "نابل",
+        "addr:city:ar": "نابل",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "المستشفى الجامعي محمد الطاهر المعموري بنابل",
+        "name:ar": "المستشفى الجامعي محمد الطاهر المعموري بنابل",
+        "name:fr": "Hôpital Régional Mohamed Taher Al Maamouri"
+      }
+    },
+    {
+      "type": "way",
+      "id": 207216169,
+      "center": {
+        "lat": 36.6912844,
+        "lon": 10.5885509
+      },
+      "tags": {
+        "addr:postcode": "8010",
+        "addr:street": "Rue Mongi Slim",
+        "amenity": "hospital",
+        "barrier": "wall",
+        "fax": "+216 72 292 593",
+        "healthcare": "hospital",
+        "name": "Hôpital Circonscription Fattouma Limam - Menzel Bouzelfa",
+        "phone": "+216 72 292 091"
+      }
+    },
+    {
+      "type": "way",
+      "id": 208118856,
+      "center": {
+        "lat": 36.8541218,
+        "lon": 11.0909707
+      },
+      "tags": {
+        "amenity": "hospital",
+        "barrier": "wall",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Hôpital de kélibia"
+      }
+    },
+    {
+      "type": "way",
+      "id": 244662752,
+      "center": {
+        "lat": 36.4536442,
+        "lon": 10.7317892
+      },
+      "tags": {
+        "amenity": "hospital",
+        "barrier": "wall",
+        "emergency": "yes",
+        "name": "Hôpital de Nabeul"
+      }
+    },
+    {
+      "type": "way",
+      "id": 247749492,
+      "center": {
+        "lat": 36.8755774,
+        "lon": 10.3298406
+      },
+      "tags": {
+        "addr:city": "المرسى",
+        "addr:city:ar": "المرسى",
+        "addr:housenumber": "15",
+        "addr:postcode": "2070",
+        "addr:street": "شارع الجمهورية",
+        "addr:street:ar": "شارع الجمهورية",
+        "addr:street:fr": "Avenue de la République",
+        "alt_name": "Clinique Amen La Marsa",
+        "amenity": "clinic",
+        "building": "yes",
+        "fax": "+216 71 728 233",
+        "name": "Clinique El Amen",
+        "phone": "+216 71 749 000",
+        "website": "https://www.clinique-elamen.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 377901531,
+      "center": {
+        "lat": 36.8871076,
+        "lon": 11.0982112
+      },
+      "tags": {
+        "amenity": "clinic",
+        "building": "yes",
+        "emergency": "yes",
+        "healthcare": "clinic",
+        "name": "مصحة قليبية",
+        "name:ar": "مصحة قليبية",
+        "name:fr": "Clinique de Kélibia"
+      }
+    },
+    {
+      "type": "way",
+      "id": 384344172,
+      "center": {
+        "lat": 36.7059378,
+        "lon": 10.41084
+      },
+      "tags": {
+        "addr:city": "borj cedria",
+        "addr:postcode": "2084",
+        "addr:street": "Tunis",
+        "amenity": "pharmacy",
+        "building": "yes",
+        "healthcare": "pharmacy",
+        "name": "aziz el air"
+      }
+    },
+    {
+      "type": "way",
+      "id": 384344499,
+      "center": {
+        "lat": 36.7042417,
+        "lon": 10.4072829
+      },
+      "tags": {
+        "amenity": "pharmacy",
+        "building": "yes",
+        "healthcare": "pharmacy"
+      }
+    },
+    {
+      "type": "way",
+      "id": 387025967,
+      "center": {
+        "lat": 36.7782263,
+        "lon": 10.9975643
+      },
+      "tags": {
+        "addr:street": "Rue de la Plage",
+        "amenity": "hospital",
+        "barrier": "fence",
+        "emergency": "yes",
+        "fence_type": "metal",
+        "healthcare": "hospital",
+        "name": "المستشفى الجهوي بمنزل تميم",
+        "name:ar": "المستشفى الجهوي بمنزل تميم",
+        "name:fr": "Hôpital Régional de Menzel Temine",
+        "phone": "+216 72 344 155;+216 72 344 167"
+      }
+    },
+    {
+      "type": "way",
+      "id": 441933766,
+      "center": {
+        "lat": 36.3998828,
+        "lon": 10.6156199
+      },
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "yes",
+        "name": "Hôpital d'Hammamet"
+      }
+    },
+    {
+      "type": "way",
+      "id": 477096434,
+      "center": {
+        "lat": 36.5699301,
+        "lon": 10.8536811
+      },
+      "tags": {
+        "addr:city": "قربة",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "مستشفى قربة",
+        "name:ar": "مستشفى قربة",
+        "name:fr": "Hôpital de Korba"
+      }
+    },
+    {
+      "type": "way",
+      "id": 659222749,
+      "center": {
+        "lat": 36.4298628,
+        "lon": 10.6835084
+      },
+      "tags": {
+        "addr:city": "Nabeul",
+        "addr:postcode": "8000",
+        "addr:street": "Route de Hammamet",
+        "amenity": "clinic",
+        "email": "contact@clinique-les-violettes.com",
+        "fax": "+216 72 287 726",
+        "healthcare": "yes",
+        "healthcare:speciality": "general",
+        "name": "مصحة البنفسج",
+        "name:ar": "مصحة البنفسج",
+        "name:fr": "Clinique Les Violettes",
+        "phone": "+216 72 224 000",
+        "website": "https://www.clinique-les-violettes.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 669354259,
+      "center": {
+        "lat": 36.4451761,
+        "lon": 10.7151305
+      },
+      "tags": {
+        "addr:city": "Nabeul",
+        "addr:street": "Avenue Hédi Nouira",
+        "amenity": "clinic",
+        "healthcare": "hospital",
+        "name": "Clinique Amen Nabeul",
+        "phone": "+216 70 130 320"
+      }
+    },
+    {
+      "type": "way",
+      "id": 669742909,
+      "center": {
+        "lat": 36.4059671,
+        "lon": 10.5915454
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Polyclinique Hammamet"
+      }
+    },
+    {
+      "type": "way",
+      "id": 674671129,
+      "center": {
+        "lat": 36.5542034,
+        "lon": 10.8477558
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Polyclinique El Hakim"
+      }
+    },
+    {
+      "type": "way",
+      "id": 676026048,
+      "center": {
+        "lat": 37.052653,
+        "lon": 11.0167741
+      },
+      "tags": {
+        "addr:city": "El Haouaria",
+        "addr:street": "Rue du Festival",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Hôpital De Haouaria",
+        "phone": "+216 72 297 054"
+      }
+    },
+    {
+      "type": "way",
+      "id": 677450506,
+      "center": {
+        "lat": 36.4835872,
+        "lon": 10.6998327
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "SOS Animaux Tunisie"
+      }
+    },
+    {
+      "type": "way",
+      "id": 678157622,
+      "center": {
+        "lat": 36.5949325,
+        "lon": 10.4951381
+      },
+      "tags": {
+        "addr:city": "Grombalia",
+        "addr:street": "Avenue Farhat Hached",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:fr": "Hôpital Régional de Grombalia",
+        "operator": "Ministère de la Santé publique",
+        "operator:type": "public",
+        "phone": "+216 72 255 212"
+      }
+    },
+    {
+      "type": "way",
+      "id": 678653585,
+      "center": {
+        "lat": 36.7097823,
+        "lon": 10.4813737
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Hôpital de Soliman",
+        "name:fr": "Hôpital de Soliman"
+      }
+    },
+    {
+      "type": "way",
+      "id": 679124997,
+      "center": {
+        "lat": 36.7259651,
+        "lon": 10.3405507
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Polyclinique Hammam-Lif"
+      }
+    },
+    {
+      "type": "way",
+      "id": 682299042,
+      "center": {
+        "lat": 36.4680101,
+        "lon": 10.7472208
+      },
+      "tags": {
+        "amenity": "hospital",
+        "barrier": "wall",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "name": "مستوصف دار شعبان الفهري البلدي",
+        "name:ar": "مستوصف دار شعبان الفهري البلدي",
+        "name:fr": "Hôpital Municipal Dar Chaabane Al Fehri"
+      }
+    },
+    {
+      "type": "way",
+      "id": 789974883,
+      "center": {
+        "lat": 36.4660717,
+        "lon": 10.8083804
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 790430453,
+      "center": {
+        "lat": 36.7861024,
+        "lon": 11.009095
+      },
+      "tags": {
+        "addr:city": "",
+        "addr:street": "Route De Kelibia",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Polyclinique du Cap Bon",
+        "phone": "+216 31 346 000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 907266640,
+      "center": {
+        "lat": 36.4678807,
+        "lon": 10.7472521
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1003361356,
+      "center": {
+        "lat": 36.4491322,
+        "lon": 10.7440632
+      },
+      "tags": {
+        "amenity": "clinic",
+        "name": "مصحة ابن رشد",
+        "name:ar": "مصحة ابن رشد",
+        "name:fr": "Clinique Ibn Rochd"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1423283175,
+      "center": {
+        "lat": 36.7270499,
+        "lon": 10.9553316
+      },
+      "tags": {
+        "amenity": "hospital",
+        "check_date": "2025-12-10",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general",
+        "name": "Clinique Menzel Horr",
+        "name:ar": "مستوصف منزل حر",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1576453666,
+      "center": {
+        "lat": 36.4699682,
+        "lon": 10.7811455
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "مستوصف بني خيار",
+        "name:en": "Dispensary",
+        "name:fr": "Dispensaire"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 5404974,
+      "center": {
+        "lat": 36.8566475,
+        "lon": 10.3299508
+      },
+      "tags": {
+        "addr:city": "قرطاج بيرصة",
+        "addr:housenumber": "1",
+        "addr:postcode": "2016",
+        "addr:street": "نهج فيكتورينس",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "عيادة قرطاج",
+        "name:ar": "عيادة قرطاج",
+        "name:fr": "Clinique Carthage",
+        "type": "multipolygon"
+      }
+    }
+  ]
+}

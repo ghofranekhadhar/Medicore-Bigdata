@@ -1,0 +1,5 @@
+index                                docs.count
+accessflow-occupation-simulation-v1       24528
+accessflow-activite-rdv-v1                   23
+accessflow-activite-simulation-v1            64
+accessflow-indicateurs-delegation-v1         16

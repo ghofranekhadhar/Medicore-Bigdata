@@ -1,0 +1,37 @@
+ÉTAT DE L'INTÉGRATION ELK — ACCESSFLOW
+=======================================
+
+Préparation réalisée
+--------------------
+- Export NDJSON validé : `indicateurs_delegations.ndjson` (16 documents).
+- Totaux exportés : population=863172 ; centres=93.
+- Deux valeurs nulles attendues pour `population_par_centre` (délégations sans
+  centre recensé) ; elles ne sont pas remplacées par zéro.
+- Aucun champ géographique, géométrie ou coordonnée n'est présent dans les
+  documents ELK.
+- Template Elasticsearch, pipeline Logstash et spécification de tableaux de
+  bord Kibana disponibles dans le dossier `elk/` du projet.
+
+État de l'environnement au 15 novembre 2026
+--------------------------------------------
+- Docker CLI installé : version client 29.3.1.
+- Docker Compose installé : v5.1.1.
+- Démon Docker indisponible (socket dockerDesktopLinuxEngine absent).
+- Commandes Elasticsearch, Logstash et Kibana absentes du système.
+
+Conséquence
+-----------
+L'indexation Elasticsearch et la création effective des tableaux de bord
+Kibana ne peuvent pas être exécutées dans le projet à ce stade. Les fichiers
+préparés restent non déployés.
+
+Prérequis pour poursuivre
+-------------------------
+1. Démarrer Docker Desktop, ou fournir un cluster Elasticsearch/Kibana et des
+   identifiants autorisés.
+2. Choisir une version commune de la pile Elastic ; les saved objects Kibana
+   sont dépendants de version.
+3. Créer le template, exécuter le pipeline Logstash, vérifier 16 documents,
+   puis créer les visualisations décrites dans `elk/kibana/tableaux_de_bord.md`.
+4. Ne pas activer de champ spatial avant la confirmation du CRS et la réception
+   des coordonnées vérifiées des établissements.

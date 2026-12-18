@@ -1,0 +1,4 @@
+niveau,run_id,messages_envoyes,debit_demande_messages_s,debit_observe_messages_s,documents_mongodb_inseres,doublons_mongodb,latence_moyenne_ms,latence_min_ms,latence_max_ms,statut
+1,sim-perf-niveau1-001,20,10,9.994169,20,0,5573.75,4634,6513,verifie
+2,sim-perf-niveau2-001,50,50,49.963158,50,0,5547.12,4942,6175,verifie
+3,sim-perf-niveau3-001,200,200,199.842774,200,0,5883.06,5307,6672,verifie

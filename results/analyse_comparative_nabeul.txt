@@ -1,0 +1,11 @@
+ANALYSE COMPARATIVE DES CSB — GOUVERNORAT DE NABEUL
+=======================================================
+
+La délégation comptant le plus de centres recensés est MENZEL TEMIME (17 centres). Ce volume seul ne mesure pas la desserte.
+Parmi les délégations disposant d'au moins un centre, MENZEL TEMIME présente le plus faible nombre d'habitants par centre (4241).
+DAR CHAABANE FEHRI présente le plus fort nombre d'habitants par centre (51174), ce qui traduit une dotation quantitative relativement faible au regard de sa population.
+Le taux le plus élevé est observé à MENZEL TEMIME (2.36 centres pour 10 000 habitants).
+Délégations sans centre recensé dans le fichier : EL MIDA, TAKELSA.
+Délégations à population au moins médiane et taux de centres inférieur à la médiane : HAMMAMET, NABEUL, KELIBIA, DAR CHAABANE FEHRI.
+
+Limite : cette lecture est descriptive et quantitative. Elle ne mesure pas l'accessibilité géographique réelle, faute de données de localisation, de distance et de capacité des établissements.

@@ -1,0 +1,110 @@
+{
+  "title": "Population par délégation",
+  "uiStateJSON": "{}",
+  "visState": {
+    "aggs": [
+      {
+        "params": {
+          "field": "population_totale"
+        },
+        "schema": "metric",
+        "id": "1",
+        "type": "sum",
+        "enabled": true
+      },
+      {
+        "params": {
+          "field": "delegation",
+          "orderBy": "1",
+          "size": 16,
+          "order": "desc"
+        },
+        "schema": "segment",
+        "id": "2",
+        "type": "terms",
+        "enabled": true
+      }
+    ],
+    "title": "Population par délégation",
+    "params": {
+      "grid": {
+        "style": {
+          "color": "#eee"
+        },
+        "categoryLines": false
+      },
+      "type": "histogram",
+      "categoryAxes": [
+        {
+          "scale": {
+            "type": "linear",
+            "mode": "normal"
+          },
+          "id": "CategoryAxis-1",
+          "labels": {
+            "filter": false,
+            "truncate": 100,
+            "show": true
+          },
+          "title": {},
+          "type": "category",
+          "show": true,
+          "style": {},
+          "position": "bottom"
+        }
+      ],
+      "addTimeMarker": false,
+      "addTooltip": true,
+      "scale": "linear",
+      "valueAxes": [
+        {
+          "show": true,
+          "id": "ValueAxis-1",
+          "type": "value",
+          "scale": {
+            "mode": "normal",
+            "setYExtents": false,
+            "type": "linear"
+          },
+          "title": {
+            "text": "Habitants"
+          },
+          "name": "LeftAxis-1",
+          "style": {},
+          "position": "left",
+          "labels": {
+            "filter": false,
+            "truncate": 100,
+            "rotate": 0,
+            "show": true
+          }
+        }
+      ],
+      "legendPosition": "right",
+      "addLegend": true,
+      "seriesParams": [
+        {
+          "data": {
+            "id": "1",
+            "label": "Population totale"
+          },
+          "drawLinesBetweenPoints": true,
+          "interpolate": "linear",
+          "type": "histogram",
+          "show": true,
+          "mode": "normal",
+          "valueAxis": "ValueAxis-1",
+          "showCircles": true
+        }
+      ]
+    },
+    "type": "histogram"
+  },
+  "references": [
+    {
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "id": "1582a0a6-6b86-4de8-9731-fb137d27f380",
+      "type": "index-pattern"
+    }
+  ]
+}

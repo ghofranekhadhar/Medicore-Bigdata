@@ -1,0 +1,235 @@
+{
+  "1551": {
+    "nom": "NABEUL",
+    "profil": "normal",
+    "capacite": 32,
+    "cible": 16,
+    "presents_envoyes": 16,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-001": 11,
+      "CSB-002": 1,
+      "CSB-003": 1,
+      "CSB-004": 3
+    }
+  },
+  "1552": {
+    "nom": "DAR CHAABANE FEHRI",
+    "profil": "charge",
+    "capacite": 8,
+    "cible": 6,
+    "presents_envoyes": 6,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-005": 6
+    }
+  },
+  "1553": {
+    "nom": "BENI KHIAR",
+    "profil": "normal",
+    "capacite": 40,
+    "cible": 20,
+    "presents_envoyes": 20,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-006": 3,
+      "CSB-007": 12,
+      "CSB-008": 0,
+      "CSB-009": 5,
+      "CSB-010": 0
+    }
+  },
+  "1554": {
+    "nom": "KORBA",
+    "profil": "charge",
+    "capacite": 64,
+    "cible": 51,
+    "presents_envoyes": 51,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-011": 0,
+      "CSB-012": 9,
+      "CSB-013": 5,
+      "CSB-014": 3,
+      "CSB-015": 15,
+      "CSB-016": 8,
+      "CSB-017": 2,
+      "CSB-018": 9
+    }
+  },
+  "1555": {
+    "nom": "MENZEL TEMIME",
+    "profil": "tres_calme",
+    "capacite": 136,
+    "cible": 14,
+    "presents_envoyes": 14,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-019": 2,
+      "CSB-020": 0,
+      "CSB-021": 1,
+      "CSB-022": 1,
+      "CSB-023": 0,
+      "CSB-024": 0,
+      "CSB-025": 2,
+      "CSB-026": 0,
+      "CSB-027": 0,
+      "CSB-028": 0,
+      "CSB-029": 1,
+      "CSB-030": 1,
+      "CSB-031": 1,
+      "CSB-032": 1,
+      "CSB-033": 0,
+      "CSB-034": 4,
+      "CSB-035": 0
+    }
+  },
+  "1557": {
+    "nom": "KELIBIA",
+    "profil": "sature",
+    "capacite": 48,
+    "cible": 96,
+    "presents_envoyes": 96,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-036": 16,
+      "CSB-037": 16,
+      "CSB-038": 16,
+      "CSB-039": 16,
+      "CSB-040": 16,
+      "CSB-041": 16
+    }
+  },
+  "1558": {
+    "nom": "HAMMAM EL GHEZAZ",
+    "profil": "tres_calme",
+    "capacite": 24,
+    "cible": 2,
+    "presents_envoyes": 2,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-042": 0,
+      "CSB-043": 1,
+      "CSB-044": 1
+    }
+  },
+  "1559": {
+    "nom": "EL HAOUARIA",
+    "profil": "tres_calme",
+    "capacite": 72,
+    "cible": 7,
+    "presents_envoyes": 7,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-045": 0,
+      "CSB-046": 1,
+      "CSB-047": 0,
+      "CSB-048": 1,
+      "CSB-049": 4,
+      "CSB-050": 1,
+      "CSB-051": 0,
+      "CSB-052": 0,
+      "CSB-053": 0
+    }
+  },
+  "1561": {
+    "nom": "SOLIMAN",
+    "profil": "charge",
+    "capacite": 96,
+    "cible": 77,
+    "presents_envoyes": 77,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-054": 16,
+      "CSB-055": 8,
+      "CSB-056": 6,
+      "CSB-057": 0,
+      "CSB-058": 7,
+      "CSB-059": 1,
+      "CSB-060": 4,
+      "CSB-061": 10,
+      "CSB-062": 5,
+      "CSB-063": 3,
+      "CSB-064": 7,
+      "CSB-065": 10
+    }
+  },
+  "1562": {
+    "nom": "MENZEL BOUZELFA",
+    "profil": "normal",
+    "capacite": 24,
+    "cible": 12,
+    "presents_envoyes": 12,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-066": 10,
+      "CSB-067": 2,
+      "CSB-068": 0
+    }
+  },
+  "1563": {
+    "nom": "BENI KHALLED",
+    "profil": "tres_calme",
+    "capacite": 16,
+    "cible": 2,
+    "presents_envoyes": 2,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-069": 1,
+      "CSB-070": 1
+    }
+  },
+  "1564": {
+    "nom": "GROMBALIA",
+    "profil": "tres_calme",
+    "capacite": 80,
+    "cible": 8,
+    "presents_envoyes": 8,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-071": 0,
+      "CSB-072": 1,
+      "CSB-073": 2,
+      "CSB-074": 0,
+      "CSB-075": 1,
+      "CSB-076": 1,
+      "CSB-077": 3,
+      "CSB-078": 0,
+      "CSB-079": 0,
+      "CSB-080": 0
+    }
+  },
+  "1565": {
+    "nom": "BOUARGOUB",
+    "profil": "tres_calme",
+    "capacite": 64,
+    "cible": 6,
+    "presents_envoyes": 6,
+    "plafond_centre": 16,
+    "par_centre": {
+      "CSB-081": 2,
+      "CSB-082": 0,
+      "CSB-083": 0,
+      "CSB-084": 0,
+      "CSB-085": 0,
+      "CSB-086": 0,
+      "CSB-087": 4,
+      "CSB-088": 0
+    }
+  },
+  "1566": {
+    "nom": "HAMMAMET",
+    "profil": "personnalise",
+    "capacite": 40,
+    "cible": 130,
+    "presents_envoyes": 130,
+    "plafond_centre": 26,
+    "par_centre": {
+      "CSB-089": 26,
+      "CSB-090": 26,
+      "CSB-091": 26,
+      "CSB-092": 26,
+      "CSB-093": 26
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "description": "Scénario d'affluence SIMULÉ : niveau d'occupation cible de chaque délégation.",
+  "profils": {
+    "tres_calme": 10,
+    "normal": 50,
+    "charge": 80,
+    "sature": 200
+  },
+  "profil_par_defaut": "normal",
+  "delegations": {
+    "1551": {"nom": "NABEUL", "profil": "normal"},
+    "1552": {"nom": "DAR CHAABANE FEHRI", "profil": "charge"},
+    "1553": {"nom": "BENI KHIAR", "profil": "normal"},
+    "1554": {"nom": "KORBA", "profil": "charge"},
+    "1555": {"nom": "MENZEL TEMIME", "profil": "tres_calme"},
+    "1556": {"nom": "EL MIDA (aucun centre)", "profil": "normal"},
+    "1557": {"nom": "KELIBIA", "profil": "sature"},
+    "1558": {"nom": "HAMMAM EL GHEZAZ", "profil": "tres_calme"},
+    "1559": {"nom": "EL HAOUARIA", "profil": "tres_calme"},
+    "1560": {"nom": "TAKELSA (aucun centre)", "profil": "normal"},
+    "1561": {"nom": "SOLIMAN", "profil": "charge"},
+    "1562": {"nom": "MENZEL BOUZELFA", "profil": "normal"},
+    "1563": {"nom": "BENI KHALLED", "profil": "tres_calme"},
+    "1564": {"nom": "GROMBALIA", "profil": "tres_calme"},
+    "1565": {"nom": "BOUARGOUB", "profil": "tres_calme"},
+    "1566": {"nom": "HAMMAMET", "presents": 130}
+  }
+}

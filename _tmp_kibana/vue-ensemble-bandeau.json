@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "description": "Panneau dédié à la vue d ensemble AccessFlow.",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\",\"filter\":[],\"query\":{\"language\":\"kuery\",\"query\":\"\"}}"
+    },
+    "title": "Vue d'ensemble — Bandeau",
+    "version": 1,
+    "uiStateJSON": "{}",
+    "visState": "{\"title\":\"Vue d'ensemble — Bandeau\",\"params\":{\"fontSize\":12,\"markdown\":\"# AccessFlow — Santé Nabeul\\nRépartition des **93 centres de santé de base** dans les **16 délégations** du gouvernorat de Nabeul\"},\"type\":\"markdown\"}"
+  },
+  "references": [
+    {
+      "id": "1582a0a6-6b86-4de8-9731-fb137d27f380",
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern"
+    }
+  ]
+}

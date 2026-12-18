@@ -1,0 +1,17 @@
+GÉOCODAGE DES CENTRES — RAPPORT DE PRUDENCE
+Centres traités : 93
+Vérifiés : 0 ; approximatifs : 85 ; manquants : 8
+Le CRS des limites administratives reste non confirmé ; le contrôle de frontière est numérique et ne vaut pas confirmation du CRS.
+
+Rejets / absences :
+- CSB-081 | BOUARGOUB | aucun_resultat
+- CSB-082 | CSB BELLI | aucun_resultat
+- CSB-083 | CSB BOUARGOUB | aucun_resultat
+- CSB-084 | CSB SIDI DHAHER | aucun_resultat
+- CSB-085 | S SOINS BENI WAIEL | aucun_resultat
+- CSB-086 | S SOINS BORJ HFAIEDH | aucun_resultat
+- CSB-087 | S SOINS KHARROUBA | aucun_resultat
+- CSB-088 | S SOINS MACHROUHA | aucun_resultat
+
+Noms en doublon, conservés séparément :
+- CSB-048, CSB-049

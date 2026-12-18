@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "title": "Occupation par délégation (dernier snapshot)",
+    "description": "Dernière occupation enregistrée de chaque délégation (SIMULATION)",
+    "visState": "{\"title\":\"Occupation\",\"type\":\"histogram\",\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"top_hits\",\"schema\":\"metric\",\"params\":{\"field\":\"occupation_pourcent\",\"size\":1,\"sortField\":\"snapshot_time\",\"sortOrder\":\"desc\",\"customLabel\":\"Occupation (%)\"}},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"segment\",\"params\":{\"field\":\"delegation\",\"size\":32,\"order\":\"asc\",\"orderBy\":\"_key\"}}],\"params\":{\"type\":\"histogram\",\"grid\":{\"categoryLines\":false,\"valueAxis\":\"ValueAxis-1\"},\"categoryAxes\":[{\"id\":\"CategoryAxis-1\",\"type\":\"category\",\"position\":\"bottom\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\"},\"labels\":{\"show\":true,\"truncate\":100},\"title\":{}}],\"valueAxes\":[{\"id\":\"ValueAxis-1\",\"type\":\"value\",\"position\":\"left\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\"},\"labels\":{\"show\":true,\"rotate\":0,\"truncate\":100},\"title\":{\"text\":\"Occupation (%)\"}}],\"hoverMode\":\"auto\",\"legendPosition\":\"none\",\"colors\":[\"#0f5c55\"],\"seriesParams\":[{\"show\":true,\"type\":\"bars\",\"mode\":\"stacked\",\"data\":{\"label\":\"Occupation (%)\",\"id\":\"1\"},\"valueAxis\":\"ValueAxis-1\",\"colorPicker\":{\"fill\":\"#0f5c55\"}}]}}",
+    "uiStateJSON": "{\"vis\":{\"colors\":{\"Occupation (%)\":\"#0f5c55\"}}}",
+    "version": 1,
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\",\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[]}"
+    }
+  },
+  "references": [
+    {
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern",
+      "id": "c0ddc677-89cd-40dd-8207-7010b0d7a95a"
+    }
+  ]
+}

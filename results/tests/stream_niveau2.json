@@ -1,0 +1,13 @@
+{
+  "source": "simulation",
+  "topic": "accessflow.activite.v1",
+  "messages_lus": 50,
+  "messages_valides": 50,
+  "messages_rejetes": 0,
+  "documents_mongodb_inseres": 50,
+  "doublons_mongodb": 0,
+  "increments_agregats": 50,
+  "batches": 2,
+  "duree_secondes": 45.024273419000565,
+  "termine_utc": "2026-12-10T22:32:58.861226+00:00"
+}

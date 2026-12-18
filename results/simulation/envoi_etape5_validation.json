@@ -1,0 +1,11 @@
+{
+  "source": "simulation",
+  "run_id": "sim-etape5-validation-001",
+  "topic": "accessflow.activite.v1",
+  "messages_envoyes": 64,
+  "debit_demande_messages_s": 32.0,
+  "debit_observe_messages_s": 31.987231512854812,
+  "duree_secondes": 2.0007983489999788,
+  "delegations_reference": 16,
+  "termine_utc": "2026-12-10T21:49:13.086643+00:00"
+}

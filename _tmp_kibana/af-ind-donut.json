@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "title": "Présence d'un centre",
+    "description": "Indicateurs réels des 16 délégations du gouvernorat de Nabeul.",
+    "version": 1,
+    "visState": "{\"title\": \"Présence d'un centre\", \"type\": \"pie\", \"aggs\": [{\"id\": \"2\", \"enabled\": true, \"schema\": \"metric\", \"type\": \"count\", \"params\": {\"customLabel\": \"Volume\"}}, {\"id\": \"1\", \"enabled\": true, \"schema\": \"segment\", \"type\": \"filters\", \"params\": {\"filters\": [{\"input\": {\"query\": \"nombre_de_centres > 0\", \"language\": \"kuery\"}, \"label\": \"Avec centre\"}, {\"input\": {\"query\": \"nombre_de_centres : 0\", \"language\": \"kuery\"}, \"label\": \"Sans centre\"}]}}], \"params\": {\"addLegend\": true, \"addTooltip\": true, \"isDonut\": true, \"legendPosition\": \"right\", \"labels\": {\"show\": false, \"values\": false, \"truncate\": 24, \"last_level\": true}, \"colors\": [\"#1F63C6\", \"#9EC1FF\"]}}",
+    "uiStateJSON": "{\"vis\": {\"colors\": {\"Avec centre\": \"#1F63C6\", \"Sans centre\": \"#9EC1FF\"}}}",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\", \"filter\": [], \"query\": {\"language\": \"kuery\", \"query\": \"\"}}"
+    }
+  },
+  "references": [
+    {
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern",
+      "id": "1582a0a6-6b86-4de8-9731-fb137d27f380"
+    }
+  ]
+}

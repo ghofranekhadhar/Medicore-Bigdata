@@ -1,0 +1,53 @@
+{
+  "title": "Répartition des délégations par statut (SIMULATION)",
+  "uiStateJSON": "{\"vis\":{\"colors\":{\"calme\":\"#90d1ca\",\"normal\":\"#51a39a\",\"chargé\":\"#2a7f75\",\"saturé\":\"#0f5c55\"}}}",
+  "visState": {
+    "title": "Status Distribution",
+    "type": "pie",
+    "aggs": [
+      {
+        "id": "1",
+        "enabled": true,
+        "type": "terms",
+        "schema": "segment",
+        "params": {
+          "field": "statut",
+          "size": 4,
+          "order": "desc",
+          "orderBy": "2",
+          "customLabel": "Statut"
+        }
+      },
+      {
+        "id": "2",
+        "enabled": true,
+        "type": "cardinality",
+        "schema": "metric",
+        "params": {
+          "field": "delegation",
+          "customLabel": "Délégations"
+        }
+      }
+    ],
+    "params": {
+      "addLegend": true,
+      "addTooltip": true,
+      "isDonut": false,
+      "legendPosition": "right",
+      "pieType": "pie",
+      "colors": [
+        "#90d1ca",
+        "#51a39a",
+        "#2a7f75",
+        "#0f5c55"
+      ]
+    }
+  },
+  "references": [
+    {
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern",
+      "id": "c0ddc677-89cd-40dd-8207-7010b0d7a95a"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "description": "Panneau dédié à la vue d ensemble AccessFlow.",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\",\"filter\":[],\"query\":{\"language\":\"kuery\",\"query\":\"\"}}"
+    },
+    "title": "Vue d'ensemble — Tableau récapitulatif des 16 délégations",
+    "version": 1,
+    "uiStateJSON": "{}",
+    "visState": "{\"aggs\":[{\"id\":\"1\",\"schema\":\"bucket\",\"type\":\"terms\",\"params\":{\"size\":16,\"order\":\"asc\",\"field\":\"delegation\",\"orderBy\":\"_key\"},\"enabled\":true},{\"id\":\"2\",\"schema\":\"metric\",\"type\":\"sum\",\"params\":{\"customLabel\":\"Population\",\"field\":\"population_totale\"},\"enabled\":true},{\"id\":\"3\",\"schema\":\"metric\",\"type\":\"sum\",\"params\":{\"customLabel\":\"Centres\",\"field\":\"nombre_de_centres\"},\"enabled\":true},{\"id\":\"4\",\"schema\":\"metric\",\"type\":\"avg\",\"params\":{\"customLabel\":\"Habitants / centre\",\"field\":\"population_par_centre\"},\"enabled\":true},{\"id\":\"5\",\"schema\":\"metric\",\"type\":\"avg\",\"params\":{\"customLabel\":\"Centres / 10 000 hab.\",\"field\":\"centres_pour_10000_habitants\"},\"enabled\":true}],\"title\":\"Vue d'ensemble — Tableau récapitulatif des 16 délégations\",\"params\":{\"showMetricsAtAllLevels\":false,\"showPartialRows\":false,\"sort\":{\"columnIndex\":null,\"direction\":null},\"showTotal\":false,\"perPage\":20,\"totalFunc\":\"sum\"},\"type\":\"table\"}"
+  },
+  "references": [
+    {
+      "id": "1582a0a6-6b86-4de8-9731-fb137d27f380",
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern"
+    }
+  ]
+}

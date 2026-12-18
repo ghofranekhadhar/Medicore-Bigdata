@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "version": 1,
+    "description": "Prototype â€” donnÃ©es simulÃ©es.",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\",\"query\":{\"query\":\"source : \\\"simulation\\\"\",\"language\":\"kuery\"},\"filter\":[]}"
+    },
+    "visState": "{\"aggs\":[{\"params\":{\"field\":\"occupation_pourcent\"},\"schema\":\"metric\",\"id\":\"1\",\"type\":\"avg\",\"enabled\":true},{\"params\":{\"field\":\"snapshot_time\",\"interval\":\"auto\",\"min_doc_count\":1},\"schema\":\"segment\",\"id\":\"2\",\"type\":\"date_histogram\",\"enabled\":true}],\"title\":\"Orientation â€” Ã‰volution de l\\u0027occupation\",\"params\":{\"scale\":\"linear\",\"categoryAxes\":[{\"position\":\"bottom\",\"title\":{},\"id\":\"CategoryAxis-1\",\"type\":\"category\",\"show\":true}],\"seriesParams\":[{\"mode\":\"normal\",\"valueAxis\":\"ValueAxis-1\",\"data\":{\"id\":\"1\",\"label\":\"Orientation â€” Ã‰volution de l\\u0027occupation\"},\"type\":\"histogram\",\"show\":true}],\"addLegend\":false,\"addTooltip\":true,\"type\":\"histogram\",\"valueAxes\":[{\"id\":\"ValueAxis-1\",\"name\":\"LeftAxis-1\",\"type\":\"value\",\"show\":true,\"title\":{\"text\":\"Orientation â€” Ã‰volution de l\\u0027occupation\"},\"position\":\"left\"}],\"legendPosition\":\"right\"},\"type\":\"histogram\"}",
+    "title": "Orientation â€” Ã‰volution de l'occupation",
+    "uiStateJSON": "{}"
+  },
+  "references": [
+    {
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "id": "c0ddc677-89cd-40dd-8207-7010b0d7a95a",
+      "type": "index-pattern"
+    }
+  ]
+}

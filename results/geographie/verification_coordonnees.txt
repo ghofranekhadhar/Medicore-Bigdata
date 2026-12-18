@@ -1,0 +1,31 @@
+VÉRIFICATION DES COORDONNÉES GÉOGRAPHIQUES — NABEUL
+=======================================================
+
+Colonnes disponibles dans le JSON : secteur, lib_structure, nom_etab, cod_postal, localite, delegation, gouvernorat, delegation_clean.
+Candidats latitude : aucun.
+Candidats longitude : aucun.
+Centres de Nabeul examinés : 93.
+Centres avec une paire latitude/longitude valide : 0.
+Centres sans coordonnées disponibles : 93.
+Coordonnées incorrectes détectables : 0 (non évaluable sans champs).
+Paires de coordonnées dupliquées détectables : 0 (non évaluable sans champs).
+
+Conclusion : aucune coordonnée géographique n'est fournie dans ce fichier. La carte, les tests de plausibilité en Tunisie et les calculs de distance ne sont donc pas lancés.
+Données nécessaires pour poursuivre : une latitude et une longitude fiables pour chaque centre, ou une couche géographique officielle géoréférencée des établissements.
+
+Répartition par délégation :
+        Delegation  Centres recensés  Centres avec coordonnées valides
+      BENI KHALLED                 2                                 0
+        BENI KHIAR                 5                                 0
+         BOUARGOUB                 8                                 0
+DAR CHAABANE FEHRI                 1                                 0
+       EL HAOUARIA                 9                                 0
+         GROMBALIA                10                                 0
+  HAMMAM EL GHEZAZ                 3                                 0
+          HAMMAMET                 5                                 0
+           KELIBIA                 6                                 0
+             KORBA                 8                                 0
+   MENZEL BOUZELFA                 3                                 0
+     MENZEL TEMIME                17                                 0
+            NABEUL                 4                                 0
+           SOLIMAN                12                                 0

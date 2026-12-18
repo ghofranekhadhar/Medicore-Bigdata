@@ -1,0 +1,31 @@
+{
+  "title": "Délégations",
+  "uiStateJSON": "{}",
+  "visState": {
+    "aggs": [
+      {
+        "id": "1",
+        "schema": "metric",
+        "type": "count",
+        "params": {
+          "customLabel": "Délégations"
+        },
+        "enabled": true
+      }
+    ],
+    "title": "Délégations",
+    "params": {
+      "fontSize": 52,
+      "addTooltip": false,
+      "addLegend": false
+    },
+    "type": "metric"
+  },
+  "references": [
+    {
+      "id": "1582a0a6-6b86-4de8-9731-fb137d27f380",
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern"
+    }
+  ]
+}

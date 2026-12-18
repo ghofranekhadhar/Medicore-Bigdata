@@ -1,0 +1,8 @@
+{
+  "source": "simulation",
+  "places_par_centre": 8,
+  "duree_moyenne_consultation_min": 15,
+  "vitesse_moyenne_kmh_trajet_patient": 40,
+  "seuils_occupation_pourcent": {"normal_max_exclusif": 70, "charge_max_inclusif": 90, "sature_strictement_superieur": 90},
+  "note": "Nombre de centres issu des indicateurs validés ; places et durée sont des paramètres simulés de démonstration. Trajet estimé à partir de la distance à vol d'oiseau et vitesse moyenne."
+}

@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "title": "Population par délégation",
+    "description": "Indicateurs réels des 16 délégations du gouvernorat de Nabeul.",
+    "version": 1,
+    "visState": "{\"title\": \"Population par délégation\", \"type\": \"horizontal_bar\", \"aggs\": [{\"id\": \"1\", \"enabled\": true, \"schema\": \"metric\", \"type\": \"sum\", \"params\": {\"field\": \"population_totale\", \"customLabel\": \"Habitants\"}}, {\"id\": \"2\", \"enabled\": true, \"schema\": \"segment\", \"type\": \"terms\", \"params\": {\"field\": \"delegation\", \"size\": 16, \"order\": \"desc\", \"orderBy\": \"1\", \"customLabel\": \"Délégation\"}}], \"params\": {\"addLegend\": false, \"addTooltip\": true, \"addTimeMarker\": false, \"legendPosition\": \"right\", \"type\": \"histogram\", \"grid\": {\"categoryLines\": false, \"style\": {\"color\": \"#CFE0FF\"}}, \"categoryAxes\": [{\"id\": \"CategoryAxis-1\", \"type\": \"category\", \"position\": \"left\", \"show\": true, \"style\": {}, \"scale\": {\"type\": \"linear\"}, \"labels\": {\"show\": true, \"truncate\": 32, \"filter\": false, \"rotate\": 0}, \"title\": {\"text\": \"Délégation\"}}], \"valueAxes\": [{\"id\": \"ValueAxis-1\", \"name\": \"ValueAxis-1\", \"type\": \"value\", \"position\": \"bottom\", \"show\": true, \"style\": {}, \"scale\": {\"type\": \"linear\", \"mode\": \"normal\", \"setYExtents\": true, \"defaultYExtents\": false, \"min\": 0, \"max\": 100000}, \"labels\": {\"show\": true, \"rotate\": 0, \"filter\": false, \"truncate\": 100}, \"title\": {\"text\": \"Habitants\"}}], \"seriesParams\": [{\"show\": true, \"type\": \"histogram\", \"mode\": \"normal\", \"data\": {\"label\": \"Habitants\", \"id\": \"1\"}, \"valueAxis\": \"ValueAxis-1\", \"drawLinesBetweenPoints\": true, \"showCircles\": false, \"interpolate\": \"linear\", \"color\": \"#1F63C6\"}], \"colors\": [\"#1F63C6\"]}}",
+    "uiStateJSON": "{\"vis\": {\"colors\": {\"Habitants\": \"#1F63C6\"}}}",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\", \"filter\": [], \"query\": {\"language\": \"kuery\", \"query\": \"\"}}"
+    }
+  },
+  "references": [
+    {
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern",
+      "id": "1582a0a6-6b86-4de8-9731-fb137d27f380"
+    }
+  ]
+}

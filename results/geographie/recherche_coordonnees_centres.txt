@@ -1,0 +1,60 @@
+RECHERCHE DE COORDONNÉES RÉELLES — CENTRES DE SANTÉ DE NABEUL
+===============================================================
+
+Résultat
+--------
+Les coordonnées GPS réelles et vérifiées des 93 établissements du registre
+national ne sont pas disponibles dans les sources officielles consultées. Aucun
+fichier de coordonnées n'a été créé et aucune carte ou distance n'est calculée.
+
+Sources officielles examinées
+-----------------------------
+1. Ministère de la Santé — portail national data.gov.tn
+   Jeu « Centres de Soins de Santé de Base en Tunisie », ressource JSON
+   bfac161d-f88e-4d9d-9357-ee2daea99f4f, dernière mise à jour indiquée :
+   6 mars 2023. Le registre comporte les champs secteur, lib_structure,
+   nom_etab, cod_postal, localite, delegation et gouvernorat, sans latitude,
+   longitude, géométrie, adresse complète ou identifiant unique pérenne.
+   URL : https://catalog.data.gov.tn/fr/dataset/centres-de-soins-de-sante-de-base-en-tunisie
+
+2. Gouvernorat de Nabeul / Direction régionale de la santé de Nabeul
+   La page santé publie des totaux annuels de CSB, mais aucune liste
+   géoréférencée d'établissements.
+   URL : https://www.nabeul.gov.tn/fr/sante/
+
+Incohérence de couverture à résoudre
+------------------------------------
+Le registre national de mars 2023 exploité par AccessFlow recense 93 lignes à
+Nabeul. La Direction régionale de la santé, citée par le gouvernorat de Nabeul,
+publie 115 CSB pour 2021 et 2022. Ces sources n'ont ni le même millésime ni
+nécessairement le même périmètre. Les 93 lignes ne peuvent donc pas être
+présentées comme une liste exhaustive actuelle des 115 CSB.
+
+Décision de qualité
+-------------------
+- Aucun point OpenStreetMap, résultat de moteur de recherche ou centroïde de
+  localité n'est intégré : ce ne serait pas une vérification établissement par
+  établissement par une source institutionnelle.
+- Aucune correspondance établissement–délégation supplémentaire n'est créée :
+  le registre source fournit déjà la délégation, mais elle doit être confirmée
+  avec la future liste officielle géocodée.
+- Aucune carte des centres, Haversine, distance routière ou identification de
+  zone éloignée n'est possible à ce stade.
+
+Donnée officielle requise
+-------------------------
+Demander à la Direction régionale de la santé de Nabeul ou au Ministère de la
+Santé un export SIG/registre à jour contenant pour chaque établissement :
+identifiant stable, nom officiel, type, adresse, localité, code postal,
+code délégation, latitude, longitude, CRS explicite, date de mise à jour et
+source. La réception du fichier devra être suivie d'un rapprochement par
+identifiant, puis par nom + localité + code postal + délégation pour les cas
+ambiguës, et d'une validation manuelle des exceptions.
+
+Condition de reprise
+--------------------
+Les cartes et distances ne pourront commencer qu'après :
+1. validation de ce registre de centres géocodé ;
+2. confirmation documentaire du CRS de la couche de délégations ;
+3. disponibilité d'une localisation réelle des zones de population (secteurs
+   ou localités) pour calculer leur distance aux centres.

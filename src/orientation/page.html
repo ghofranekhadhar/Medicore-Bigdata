@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediCore — orientation patient</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{
+  --fond:#f5f7fa;--blanc:#ffffff;--texte:#1a2433;--texte2:#5b6b7f;--trait:#e2e8f0;--trait2:#eef2f6;
+  --bleu:#0b5cab;--bleu-fonce:#08437d;--bleu-pale:#eaf2fb;--moi:#6d3fd1;
+  --calme:#2f9e63;--normal:#2f6fd0;--charge:#e09a10;--sature:#d03a31;--vide:#94a3b8;
+  --pill-calme-bg:#e6f5ec;--pill-calme:#1d7044;--pill-normal-bg:#e8f0fc;--pill-normal:#1f4fa3;
+  --pill-charge-bg:#fdf1d9;--pill-charge:#8a5a00;--pill-sature-bg:#fce8e6;--pill-sature:#a1261e;
+  --pill-vide-bg:#eef2f6;--pill-vide:#5b6b7f;
+  --rayon:8px;--ombre:0 1px 2px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.55 Inter,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte)}
+:focus-visible{outline:2px solid var(--bleu);outline-offset:2px;border-radius:4px}
+.n,.col-num{font-variant-numeric:tabular-nums}
+
+header{background:var(--blanc);border-bottom:1px solid var(--trait);padding:1.1rem 2rem}
+.entete{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+header h1{margin:0;font-size:1.35rem;font-weight:700;color:var(--bleu);letter-spacing:-.01em}
+header p{margin:0;color:var(--texte2);font-size:.95rem}
+.bandeau{background:#f8fafc;border-bottom:1px solid var(--trait);padding:.55rem 2rem}
+.infos{display:flex;flex-wrap:wrap;gap:.15rem 2.2rem;font-size:.82rem;color:var(--texte2)}
+.infos strong{color:var(--texte);font-weight:600}
+
+main{width:100%;margin:0;padding:1.2rem 2rem 1rem}
+section{margin-bottom:2rem}
+h2{font-size:1.15rem;font-weight:700;margin:0 0 .8rem;line-height:1.3}
+h3{margin:0}
+.aide{margin:0 0 .9rem;color:var(--texte2);font-size:.8rem}
+
+.barre{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;margin-bottom:1rem;padding:.8rem 1rem;background:var(--blanc);border:1px solid var(--trait);border-radius:var(--rayon);box-shadow:var(--ombre)}
+.segment{display:inline-flex;background:var(--fond);border:1px solid var(--trait);border-radius:6px;padding:2px;gap:2px}
+.segment button{background:transparent;color:var(--texte);border:0;border-radius:4px;padding:.4rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+.segment button:hover{background:var(--trait2)}
+.segment button[aria-pressed="true"]{background:var(--bleu);color:#fff}
+.segment button[data-valeur="urgente"][aria-pressed="true"]{background:var(--sature)}
+.btn{background:var(--bleu);color:#fff;border:1px solid var(--bleu);border-radius:6px;padding:.45rem .95rem;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--bleu-fonce)}
+.btn.secondaire{background:var(--blanc);color:var(--texte);border-color:#cbd5e1}
+.btn.secondaire:hover{background:var(--fond)}
+.etat-carte{flex:1 1 260px;margin:0;color:var(--texte2);font-size:.9rem;text-align:right}
+.dialogue{display:grid;gap:.5rem;width:100%;background:var(--blanc);border:1px solid var(--trait);border-radius:var(--rayon);padding:1rem;margin-bottom:1rem;box-shadow:var(--ombre)}
+.dialogue label{font-weight:600;font-size:.9rem}
+.dialogue select{width:100%;padding:.5rem;border:1px solid #cbd5e1;border-radius:6px;font:inherit;background:#fff;color:var(--texte)}
+.dialogue .actions{display:flex;gap:.6rem;margin-top:.3rem}
+.message-urgence-vitale{margin:0 0 1rem;padding:.8rem 1rem;background:#fdf1f0;border:1px solid #f1c6c2;border-left:4px solid var(--sature);border-radius:6px}
+.message-urgence-vitale p{margin:0;font-size:.92rem;line-height:1.5}
+.message-urgence-vitale p+p{margin-top:.25rem;font-size:.84rem;color:var(--texte2)}
+.titre-ligne{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem 1.5rem;margin-bottom:.8rem}
+.titre-ligne h2{margin:0}
+.meta{margin:0;font-size:.8rem;color:var(--texte2);letter-spacing:.01em}
+.meta b{color:var(--texte);font-weight:600}
+.meta .sep{margin:0 .6rem;color:#cbd5e1}
+.sous-titre{margin:-.4rem 0 .8rem;font-size:.78rem;color:var(--texte2)}
+.contexte-urgence{}
+
+.grille-position{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:1.2rem;align-items:start}
+.colonne-droite{display:flex;flex-direction:column;gap:1rem}
+.cadre-carte{border:1px solid var(--trait);border-radius:var(--rayon);overflow:hidden;background:var(--blanc);display:flex;flex-direction:column;box-shadow:var(--ombre)}
+#carte{height:min(64vh,560px);min-height:380px;background:#e9eef3;flex:1}
+.leaflet-container{font-family:inherit}
+.legende-carte{display:flex;flex-wrap:wrap;gap:.35rem 1rem;padding:.6rem .9rem;border-top:1px solid var(--trait);font-size:.8rem;color:var(--texte2)}
+.legende-carte span{display:inline-flex;align-items:center;gap:.4rem}
+.pt{width:11px;height:11px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px var(--trait)}
+.pt.calme{background:var(--calme)}.pt.normal{background:var(--normal)}.pt.charge{background:var(--charge)}.pt.sature{background:var(--sature)}
+.pt.reel{background:#fff;border:3px solid var(--texte);box-shadow:none}
+.pt.moi{background:var(--moi);box-shadow:0 0 0 1px var(--moi)}
+.moi-icone{background:none;border:0}
+.moi-icone span{display:block;width:20px;height:20px;border-radius:50%;background:var(--moi);border:3px solid #fff;box-shadow:0 0 0 3px rgba(109,63,209,.3),0 2px 5px rgba(0,0,0,.3)}
+.pop{font-size:.88rem;line-height:1.45}
+.pop strong{display:block;font-size:.95rem;margin-bottom:.15rem}
+.pop .ligne{display:block;color:var(--texte2)}
+
+.reco{background:var(--blanc);border:1px solid var(--trait);border-top:4px solid var(--bleu);border-radius:var(--rayon);padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--ombre)}
+.reco-etiquette{font-size:.85rem;color:var(--texte2);font-weight:600}
+.reco h3{font-size:1.25rem;line-height:1.3;font-weight:700}
+.reco-total{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;padding:.8rem 1rem;background:var(--bleu-pale);border-radius:6px}
+.reco-total strong{font-size:2rem;line-height:1.1;font-weight:700;color:var(--bleu-fonce);font-variant-numeric:tabular-nums}
+.reco-total span{color:#2a4a6e;font-size:.9rem}
+.reco-metriques{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:0}
+.reco-metriques dt{font-size:.8rem;color:var(--texte2)}
+.reco-metriques dd{margin:.1rem 0 0;font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.reco-affluence-tete{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.45rem;flex-wrap:wrap}
+.reco-affluence-tete b{font-size:.95rem}
+.reco-vide{color:var(--texte2);margin:0}
+.reco-vide strong{display:block;color:var(--texte);font-size:1.05rem;margin-bottom:.4rem}
+
+.jauge{height:6px;background:var(--trait);border-radius:99px;overflow:hidden}
+.jauge span{display:block;height:100%;border-radius:99px;min-width:3px}
+.g-calme{background:var(--calme)}.g-normal{background:var(--normal)}.g-charge{background:var(--charge)}.g-sature{background:var(--sature)}.g-sans_capacite{background:var(--vide)}
+
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.1rem .55rem;border-radius:99px;font-size:.8rem;font-weight:600;white-space:nowrap;background:var(--pill-vide-bg);color:var(--pill-vide)}
+.pill .pastille{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.calme{background:var(--pill-calme-bg);color:var(--pill-calme)}
+.pill.normal{background:var(--pill-normal-bg);color:var(--pill-normal)}
+.pill.charge{background:var(--pill-charge-bg);color:var(--pill-charge)}
+.pill.sature{background:var(--pill-sature-bg);color:var(--pill-sature)}
+.badge{display:inline-block;padding:.02rem .45rem;border-radius:4px;font-size:.72rem;font-weight:600;margin-left:.3rem;vertical-align:middle}
+.badge.sim{background:var(--trait2);color:var(--texte2);border:1px solid var(--trait)}
+.pos{font-size:.8rem;color:var(--texte2);white-space:nowrap}
+.pos::before{content:"●";margin-right:.3rem}
+.pos.reel::before{color:var(--calme)}
+.pos.estime::before{content:"○";color:var(--texte2)}
+
+.sous{display:flex;flex-wrap:wrap;gap:.1rem .8rem;align-items:center;font-size:.8rem;font-weight:400;color:var(--texte2);margin-top:.15rem}
+td strong{display:block;font-weight:600;line-height:1.3}
+/* Vue d'ensemble : classement simple */
+.vue-deleg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);align-items:stretch;background:var(--blanc);border:1px solid var(--trait);border-radius:var(--rayon);box-shadow:var(--ombre);overflow:hidden}
+.vd-carte{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--trait)}
+#carte-deleg{height:540px;background:#f1f5f9}
+#carte-deleg.indispo::after{content:"Carte des délégations indisponible.";display:block;padding:2rem;color:var(--texte2)}
+.vd-carte .legende-carte{padding:.5rem .9rem}
+.info-deleg{position:absolute;top:12px;right:12px;z-index:500;max-width:260px;background:rgba(255,255,255,.95);border:1px solid var(--trait);border-radius:6px;padding:.4rem .7rem;font-size:.8rem;line-height:1.4;color:var(--texte2);box-shadow:var(--ombre)}
+.info-deleg b{color:var(--texte);font-size:.88rem}
+.vd-liste{position:relative;min-height:300px}
+#t{position:absolute;inset:0;overflow-y:auto}
+.etiq-deleg{background:transparent;border:0;box-shadow:none;padding:0;text-align:center;font-size:10.5px;line-height:1.2;font-weight:600;color:#1a2433;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff}
+.etiq-deleg:before{display:none}
+.deleg{display:grid;grid-template-columns:minmax(100px,1.3fr) minmax(50px,1fr) 64px 12px;gap:.9rem;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--trait2);padding:.34rem 1rem;cursor:pointer}
+.deleg:last-child{border-bottom:0}
+.deleg:hover{background:#f8fafc}
+.deleg.actif{background:var(--bleu-pale);box-shadow:inset 3px 0 0 var(--bleu)}
+.deleg strong{display:block;font-weight:500;font-size:.88rem;line-height:1.25}
+.deleg .c-bar .jauge{display:block;height:4px;border-radius:2px;background:var(--trait2)}
+.deleg .c-bar .jauge span{border-radius:2px;opacity:.8}
+.deleg .c-occ{text-align:right;white-space:nowrap;font-weight:600;font-size:.84rem;color:var(--texte2);font-variant-numeric:tabular-nums}
+.deleg .c-statut{display:flex;justify-content:flex-end}
+.deleg .c-statut i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.deleg .jauge.depasse::after{display:none}
+.jauge.depasse{position:relative}
+.jauge.depasse::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.85) 0 2px,transparent 2px 4px)}
+.note-classement{margin:.7rem 0 0;font-size:.8rem;color:var(--texte2)}
+.carte-proche{background:var(--blanc);border:1px solid var(--trait);border-left:4px solid var(--vide);border-radius:var(--rayon);padding:.85rem 1.1rem;box-shadow:var(--ombre)}
+.carte-proche .reco-etiquette{display:block;margin-bottom:.15rem}
+.carte-proche h3{font-size:1.05rem;margin-bottom:.25rem}
+.proche-tete{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.2rem}
+.proche-tete h3{margin:0}
+.carte-proche .pourquoi{margin-top:.4rem;color:var(--texte)}
+.carte-proche p{margin:0;font-size:.88rem;color:var(--texte2)}
+.proche-note{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;background:#fff8e8;border:1px solid #f3d9a0;border-left:4px solid var(--charge);border-radius:var(--rayon);padding:.75rem 1rem;margin-bottom:1rem;font-size:.9rem;line-height:1.5}
+.proche-note span{flex:1 1 320px}
+.alerte-position{color:#8a5a00;font-weight:600}
+#toggle-tous{margin-top:.8rem}
+.legende{font-size:.8rem;color:var(--texte2);margin-top:.8rem}
+.legende span{display:inline-block;margin-right:1.2rem}
+
+.tableau{overflow-x:auto;background:var(--blanc);border:1px solid var(--trait);border-radius:var(--rayon);box-shadow:var(--ombre)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--trait2);vertical-align:middle}
+th{font-weight:600;font-size:.8rem;color:var(--texte2);background:#f8fafc;white-space:nowrap;border-bottom:1px solid var(--trait)}
+tbody tr:last-child td{border-bottom:0}
+th.n,td.n,th.col-num,td.col-num{text-align:right;white-space:nowrap}
+tr.cliquable{cursor:pointer}
+tr.cliquable:hover td{background:#f8fafc}
+tr.actif td{background:var(--bleu-pale)}
+tr.actif td:first-child{box-shadow:inset 3px 0 0 var(--bleu);font-weight:600}
+.col-rang{width:4.5rem}
+.rang{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--trait2);color:var(--texte2);font-weight:700;font-size:.82rem;font-variant-numeric:tabular-nums}
+.rang.un{background:var(--bleu);color:#fff}
+.rang.aucun{background:transparent;font-weight:400}
+.badge.reco{background:var(--bleu-pale);color:var(--bleu-fonce);border:1px solid #cfe0f3}
+.tableau.defile{max-height:360px;overflow:auto}
+.tableau.defile thead th{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--trait)}
+.occ{display:flex;align-items:center;gap:.7rem;justify-content:flex-end}
+.occ .jauge{width:80px}
+.occ span{min-width:3.6rem;text-align:right;font-variant-numeric:tabular-nums}
+.note{margin:.6rem 0 0;color:var(--texte2);font-size:.82rem}
+#details-centres{margin-top:1.6rem}
+#details-centres h3{font-size:1.05rem;margin-bottom:.3rem}
+
+footer{padding:1.2rem 2rem 2rem;text-align:center;font-size:.8rem;color:var(--texte2)}
+
+@media (max-width:980px){
+  .vue-deleg{grid-template-columns:1fr}
+  .vd-carte{border-right:0;border-bottom:1px solid var(--trait)}
+  #carte-deleg{height:400px}
+  .vd-liste{min-height:0}
+  #t{position:static;max-height:420px}
+    .grille-position{grid-template-columns:1fr}
+  #carte{height:360px;min-height:0}
+  .etat-carte{text-align:left}
+}
+@media (max-width:720px){
+  header{padding:1rem}
+  .bandeau{padding:.8rem 1rem}
+  main{padding:1.2rem 1rem .5rem}
+  .tableau{background:transparent;border:0;box-shadow:none;overflow:visible}
+  .tab-cartes thead{display:none}
+  .tab-cartes,.tab-cartes tbody{display:block}
+  .tab-cartes tr{display:block;background:var(--blanc);border:1px solid var(--trait);border-radius:8px;margin-bottom:.6rem;padding:.5rem .9rem}
+  .tab-cartes td{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:0;padding:.3rem 0;text-align:right}
+  .tab-cartes td::before{content:attr(data-label);color:var(--texte2);font-size:.85rem;text-align:left}
+  .tab-cartes td:first-child{display:block;text-align:left;padding-bottom:.4rem}
+  .tab-cartes td:first-child::before{content:none}
+  .tab-cartes td.c-rang:first-child{display:flex;text-align:right;padding-bottom:.3rem}
+  .tab-cartes td.c-rang:first-child::before{content:attr(data-label)}
+  .tab-cartes td.c-centre{display:block;text-align:left}
+  .tab-cartes td.c-centre::before{content:none}
+  .tab-cartes tr.actif td:first-child{box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<header>
+<div class="entete">
+<h1>MediCore</h1>
+<p>Orientation patient dans le gouvernorat de Nabeul : 16 délégations, 93 centres de santé de base</p>
+</div>
+</header>
+<div class="bandeau" role="note" aria-label="Origine des données">
+<div class="infos">
+<div><strong>Affluence, places, attente :</strong> simulées</div>
+<div><strong>Trajet :</strong> estimé d’après la distance à vol d’oiseau et une vitesse moyenne</div>
+</div>
+</div>
+</div>
+
+<main>
+
+<section aria-labelledby="titre-orientation">
+<h2 id="titre-orientation">Où me faire soigner ?</h2>
+
+<div class="barre">
+  <div class="segment" id="choix-urgence" role="group" aria-label="Niveau d’urgence">
+    <button type="button" data-valeur="normale" aria-pressed="true">Normale</button>
+    <button type="button" data-valeur="urgente" aria-pressed="false">Urgente</button>
+  </div>
+  <input type="hidden" id="u" value="normale">
+  <button type="button" class="btn secondaire" id="toggle-position">Je ne partage pas ma position</button>
+  <p class="etat-carte" id="message-carte" role="status" aria-live="polite">Autorisez votre position ou cliquez sur la carte pour la placer.</p>
+</div>
+
+<div class="proche-note" id="alerte-position" role="alert" hidden><span id="texte-alerte-position"></span><button type="button" class="btn" id="btn-choisir-deleg">Choisir ma délégation</button></div>
+
+<div class="dialogue" id="dialog-delegation" hidden>
+  <label for="selection-delegation">Choisissez votre délégation</label>
+  <select id="selection-delegation"></select>
+  <div class="actions">
+    <button type="button" class="btn" id="btn-confirmer-delegation">Confirmer</button>
+    <button type="button" class="btn secondaire" id="btn-annuler-delegation">Annuler</button>
+  </div>
+</div>
+
+<div id="message-urgence" class="message-urgence-vitale" style="display:none" role="alert">
+  <p><strong>En cas d'urgence vitale :</strong> appelez les secours (SAMU : 190) ou rendez-vous aux urgences de l'hôpital.</p>
+  <p>Un centre de santé de base n'est pas un service d'urgence. Le mode « Urgente » aide à trouver vite un centre peu chargé pour un besoin pressant, mais non vital.</p>
+</div>
+
+<div class="grille-position">
+  <div class="cadre-carte">
+    <div id="carte" aria-label="Carte des centres géolocalisés et de votre position"></div>
+    <div class="legende-carte" aria-label="Légende de la carte">
+      <span><i class="pt calme"></i>Calme</span>
+      <span><i class="pt normal"></i>Normal</span>
+      <span><i class="pt charge"></i>Chargé</span>
+      <span><i class="pt sature"></i>Saturé</span>
+      <span><i class="pt moi"></i>Vous</span>
+    </div>
+  </div>
+  <div class="colonne-droite">
+    <div class="reco" id="zone-recommande" aria-live="polite">
+      <span class="reco-etiquette">Centre recommandé</span>
+      <p class="reco-vide"><strong>En attente d’une position…</strong>Autorisez la géolocalisation ou cliquez sur la carte : le centre le plus adapté s’affichera ici.</p>
+    </div>
+    <div class="carte-proche" id="plus-proche" hidden></div>
+  </div>
+</div>
+</section>
+
+<section aria-labelledby="titre-autres">
+<div class="titre-ligne"><h2 id="titre-autres">Centres proches par priorité</h2><p class="meta" id="contexte-urgence"></p></div>
+<p class="sous-titre">Priorité 1 = centre recommandé · puis par distance · « — » : centre écarté · cliquez sur une ligne pour la localiser</p>
+<div class="tableau defile" id="tableau-autres" hidden><table class="tab-cartes">
+<thead><tr><th class="col-rang">Priorité</th><th>Centre</th><th class="col-num">Distance</th><th class="col-num">Trajet</th><th class="col-num">Attente <span class="badge sim">Simulé</span></th><th class="col-num">Temps total</th><th class="col-num">Présents / places</th><th>Statut</th></tr></thead>
+<tbody id="resultat-autres"></tbody></table></div>
+<span id="toggle-tous" hidden></span>
+</section>
+
+<section aria-labelledby="titre-vue">
+<div class="titre-ligne"><h2 id="titre-vue">Vue d’ensemble par délégation <span class="badge sim">Simulé</span></h2><p class="meta" id="resume"></p></div>
+
+<div class="vue-deleg">
+  <div class="vd-carte">
+    <div id="carte-deleg" aria-label="Carte des délégations colorées selon leur occupation"></div>
+    <div class="info-deleg" id="info-deleg">Survolez ou cliquez sur une délégation.</div>
+    <div class="legende-carte">
+      <span><i class="pt calme"></i>Calme</span><span><i class="pt normal"></i>Normal</span><span><i class="pt charge"></i>Chargé</span><span><i class="pt sature"></i>Saturé</span><span><i class="pt" style="background:#94a3b8"></i>Sans centre</span>
+    </div>
+  </div>
+  <div class="vd-liste"><div id="t"></div></div>
+</div>
+<p class="note-classement">Classement de la plus chargée à la moins chargée. Point coloré = statut (voir légende). La barre s’arrête à 100 % : au-delà, la capacité simulée est dépassée.</p>
+<p class="note" id="maj">Chargement…</p>
+
+<div id="details-centres" style="display:none">
+<h3 id="titre-centres">Détail des centres</h3>
+<p class="aide" id="note-centres"></p>
+<div class="tableau"><table class="tab-cartes"><thead><tr><th>Centre</th><th class="col-num">Distance</th><th class="col-num">Trajet</th><th class="col-num">Attente <span class="badge sim">Simulé</span></th><th class="col-num">Temps total</th><th class="col-num">Présents / places</th><th>Statut</th></tr></thead><tbody id="tc"></tbody></table></div>
+</div>
+</section>
+
+</main>
+
+<footer id="footer">Mis à jour à <span id="heure">--:--:--</span>. Actualisation toutes les 5 s. © OpenStreetMap</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const LIB={calme:"Calme",normal:"Normal",charge:"Chargé",sature:"Saturé",sans_capacite:"Aucun"};
+const FILL={calme:"#2f9e63",normal:"#2f6fd0",charge:"#e09a10",sature:"#d03a31",sans_capacite:"#94a3b8"};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=v=>v==null?"—":v.toLocaleString("fr-FR")+" %";
+const mn=v=>v==null?"—":Math.round(v)+" min";
+const etiq=s=>`<span class="pill ${esc(s)}"><span class="pastille"></span>${esc(LIB[s]||s)}</span>`;
+const reduit=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const joli=s=>String(s==null?"":s).toLowerCase().replace(/(^|[\s'’-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bCsb\b/g,"CSB");
+
+function jauge(presents,capacite,statut){
+  const taux=capacite>0?Math.min(100,Math.round(100*presents/capacite)):0;
+  return `<div class="jauge" role="img" aria-label="${presents} places occupées sur ${capacite}"><span class="g-${esc(statut)}" style="width:${taux}%"></span></div>`;
+}
+
+function distanceTexte(c){
+  if(c.distance_km==null)return c.distance_affichee||"—";
+  const d=c.distance_km;
+  const txt=d<1?Math.round(d*1000)+" m":d.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km";
+  return (c.niveau_confiance==="estime"?"≈ ":"")+txt;
+}
+
+let precisionPatient=null,patient=null,marqueurPatient=null,ligneChoix=null,halo=null,marqueursCentres={},donneesCentres={},dernierResultat=null,codeDetail=null;
+let etatDelegations=new Map(),numRecherche=0,autresCentres=[];
+const messageCarte=t=>document.getElementById("message-carte").textContent=t;
+
+/* ---------- Carte des délégations ---------- */
+const carteDeleg=L.map("carte-deleg",{scrollWheelZoom:false}).setView([36.62,10.75],10);
+window.addEventListener("load",()=>setTimeout(()=>{carteDeleg.invalidateSize();if(limitesDeleg)carteDeleg.fitBounds(limitesDeleg,{padding:[14,14]});},50));
+const couchesDeleg={};let limitesDeleg=null;
+function styleDeleg(code){
+  const l=couchesDeleg[code],e=etatDelegations.get(code);
+  if(!l)return;
+  const choisie=code===codeDetail;
+  l.setStyle({color:choisie?"#0b5cab":"#ffffff",weight:choisie?3:1.5,fillColor:e?(e.capacite===0?FILL.sans_capacite:FILL[e.statut]||FILL.sans_capacite):FILL.sans_capacite,fillOpacity:.78});
+  if(choisie)l.bringToFront();
+}
+function infoDeleg(code){
+  const el=document.getElementById("info-deleg"),e=code==null?null:etatDelegations.get(code);
+  if(!e){el.textContent="Survolez ou cliquez sur une délégation.";return;}
+  el.innerHTML=e.capacite===0?`<b>${esc(joli(e.nom))}</b><br>Aucun centre recensé`:`<b>${esc(joli(e.nom))}</b> · ${esc(LIB[e.statut]||e.statut)}<br>${pct(e.occupation_pourcent)} · ${e.presents} / ${e.capacite} places · ${e.centres} ${e.centres>1?"centres":"centre"}`;
+}
+function majCarteDeleg(){
+  for(const code of Object.keys(couchesDeleg)){
+    const c=Number(code),e=etatDelegations.get(c);
+    styleDeleg(c);
+    couchesDeleg[code].setTooltipContent(e&&e.capacite>0?pct(e.occupation_pourcent):"");
+  }
+}
+const delegPrete=(async()=>{
+  try{
+    const g=await fetch("/delegations-geo").then(r=>r.json());
+    const couche=L.geoJSON(g,{style:()=>({color:"#ffffff",weight:1.5,fillColor:FILL.sans_capacite,fillOpacity:.78}),onEachFeature:(f,l)=>{
+      const code=f.properties.code_delegation_population;
+      couchesDeleg[code]=l;
+      l.bindTooltip("",{permanent:true,direction:"center",className:"etiq-deleg"});
+      l.on("click",()=>chargerCentres(code));
+      l.on("mouseover",()=>{l.setStyle({weight:2.5,color:"#1a2433"});infoDeleg(code);});
+      l.on("mouseout",()=>{styleDeleg(code);infoDeleg(null);});
+    }}).addTo(carteDeleg);
+    limitesDeleg=couche.getBounds();carteDeleg.fitBounds(limitesDeleg,{padding:[14,14]});
+  }catch(e){document.getElementById("carte-deleg").classList.add("indispo");}
+})();
+
+/* ---------- Vue d'ensemble par délégation ---------- */
+function indicateurs(delegations){
+  const avec=delegations.filter(v=>v.capacite>0);
+  const presents=avec.reduce((n,v)=>n+v.presents,0);
+  const nbSat=avec.filter(v=>v.statut==="sature").length;
+  document.getElementById("resume").innerHTML=`<b>${nbSat}</b> saturée${nbSat>1?"s":""} sur ${avec.length}<span class="sep">|</span><b>${presents.toLocaleString("fr-FR")}</b> patients présents`;
+}
+
+async function chargerEtat(){
+  try{
+    const x=await fetch("/etat").then(r=>r.json());
+    etatDelegations=new Map(x.delegations.map(v=>[v.code,v]));
+    const lignes=[...x.delegations].sort((a,b)=>(b.occupation_pourcent??-1)-(a.occupation_pourcent??-1));
+    indicateurs(x.delegations);
+    await delegPrete;
+    majCarteDeleg();
+    const corps=document.getElementById("t");
+    const focus=corps.contains(document.activeElement)?document.activeElement.dataset.code:null;
+    corps.innerHTML=lignes.map(v=>{
+      const taux=v.occupation_pourcent,sans=v.capacite===0;
+      const largeur=sans||taux==null?0:Math.min(100,taux);
+      const detail=sans?"Aucun centre recensé":`${v.presents} / ${v.capacite} places · ${v.centres} ${v.centres>1?"centres":"centre"}`;
+      return `<button type="button" class="deleg${v.code===codeDetail?" actif":""}" data-code="${v.code}" title="${esc(detail)}" aria-label="Afficher les centres de ${esc(joli(v.nom))} (${esc(detail)})">
+      <strong class="c-nom">${esc(joli(v.nom))}</strong>
+      <span class="c-bar"><span class="jauge${taux>100?" depasse":""}" role="img" aria-label="Occupation ${taux==null?"inconnue":pct(taux)}"><span class="g-${esc(v.statut)}" style="width:${largeur}%"></span></span></span>
+      <span class="c-occ">${sans?"—":pct(taux)}</span>
+      <span class="c-statut" title="${esc(sans?"Sans centre":LIB[v.statut]||v.statut)}"><i class="g-${esc(v.statut)}"></i><span class="sr">${esc(sans?"Sans centre":LIB[v.statut]||v.statut)}</span></span></button>`;}).join("");
+    if(focus){const b=corps.querySelector(`[data-code="${focus}"]`);if(b)b.focus();}
+    const h=new Date().toLocaleTimeString("fr-FR");
+    document.getElementById("heure").textContent=h;
+    document.getElementById("maj").textContent="Mis à jour à "+h+". Actualisation toutes les 5 s.";
+  }catch(e){
+    document.getElementById("maj").textContent="Données indisponibles. Nouvelle tentative dans 5 s.";
+  }
+}
+
+async function chargerCentres(code,defiler=true){
+  codeDetail=code;
+  majCarteDeleg();
+  document.querySelectorAll("#t .deleg").forEach(b=>b.classList.toggle("actif",Number(b.dataset.code)===code));
+  const titre=document.getElementById("titre-centres"),corps=document.getElementById("tc"),section=document.getElementById("details-centres"),note=document.getElementById("note-centres");
+  if(defiler){titre.textContent="Chargement…";corps.innerHTML="";note.textContent="";section.style.display="none";}
+  try{
+    const r=await fetch(`/centres/${code}`),x=await r.json();
+    if(!r.ok)throw new Error(x.detail||"Indisponible");
+    if(!etatDelegations.size){const e=await fetch("/etat").then(q=>q.json());etatDelegations=new Map(e.delegations.map(v=>[v.code,v]));}
+    const delegation=etatDelegations.get(code);
+    const nom=delegation?joli(delegation.nom):`Code ${code}`;
+    titre.textContent=`${nom} : ${x.presents_total_centres} ${x.presents_total_centres>1?"patients présents":"patient présent"}`;
+    const parId=new Map();
+    if(dernierResultat&&dernierResultat.centres){for(const c of dernierResultat.centres){if(c.centre_id)parId.set(c.centre_id,c);}}
+    note.textContent=dernierResultat?"Distance, trajet et temps total sont calculés depuis votre position.":"Placez-vous sur la carte pour afficher distance, trajet et temps total.";
+    corps.innerHTML=x.centres.map(c=>{
+      let distance="—",trajet="—",attente="—",tempsTotal="—";
+      const cp=parId.get(c.centre_id);
+      if(cp){
+        distance=distanceTexte(cp);
+        if(cp.trajet_min!=null)trajet="≈ "+cp.trajet_min+" min";
+        if(cp.attente_min!=null)attente=cp.attente_min+" min";
+        if(cp.total_min!=null&&c.statut_code!=="sature")tempsTotal="≈ "+cp.total_min+" min";
+      }
+      const info=donneesCentres[c.centre_id];
+      return `<tr><td data-label="Centre"><strong>${esc(joli(c.nom))}</strong></td><td class="col-num" data-label="Distance">${distance}</td><td class="col-num" data-label="Trajet">${trajet}</td><td class="col-num" data-label="Attente">${attente}</td><td class="col-num" data-label="Temps total">${tempsTotal}</td><td class="col-num" data-label="Présents / places">${c.presents} / ${c.capacite}</td><td data-label="Statut">${etiq(c.statut_code)}</td></tr>`;
+    }).join("");
+    section.style.display="block";
+    if(defiler)section.scrollIntoView({behavior:reduit?"auto":"smooth",block:"nearest"});
+  }catch(e){titre.textContent="Erreur : "+e.message;section.style.display="block";}
+}
+
+/* ---------- Centre recommandé ---------- */
+function afficherPlusProche(centre,plusProche){
+  const zone=document.getElementById("plus-proche");
+  if(!plusProche||(centre&&plusProche.centre_id===centre.centre_id)){zone.hidden=true;zone.innerHTML="";return;}
+  const r=dernierResultat||{};
+  const taux=plusProche.taux_occupation!=null?Math.round(plusProche.taux_occupation):Math.round(100*plusProche.presents/Math.max(1,plusProche.capacite));
+  let pourquoi;
+  if(plusProche.raison==="écarté : saturé")pourquoi=`Il est saturé : ${plusProche.presents} patients pour ${plusProche.capacite} places.`;
+  else if(plusProche.raison==="écarté : attente trop longue")pourquoi=`L’attente y est de ${plusProche.attente_min} min, au-delà du maximum de ${r.seuil_attente_min} min.`;
+  else if(plusProche.raison==="écarté : chargé en urgence")pourquoi=`Il est déjà chargé (${taux} % des places occupées). En mode urgent, on évite les centres occupés à ${r.seuil_charge_pourcent} % ou plus.`;
+  else pourquoi="Un autre centre vous fera gagner du temps au total.";
+  const trajet=plusProche.trajet_min==null?"":` · ≈ ${plusProche.trajet_min} min de trajet`;
+  zone.innerHTML=`<span class="reco-etiquette">Le plus proche de vous, mais pas conseillé</span>
+  <div class="proche-tete"><h3>${esc(joli(plusProche.nom))}</h3>${etiq(plusProche.statut_code)}</div>
+  <p>${distanceTexte(plusProche)}${trajet} · ${plusProche.presents} / ${plusProche.capacite} places occupées</p>
+  <p class="pourquoi"><b>Pourquoi pas lui ?</b> ${pourquoi}</p>`;
+  zone.hidden=false;
+}
+
+function afficherRecommandation(centre,contexte){
+  const zone=document.getElementById("zone-recommande");
+  if(!centre){
+    const urgente=contexte&&contexte.urgence==="urgente";
+    const seuil=contexte&&contexte.seuil_attente_min!=null?contexte.seuil_attente_min:null;
+    const detail=urgente
+      ?`Aucun centre ne répond aux critères d’urgence${seuil!=null?` (attente maximale ${seuil} min, centres chargés écartés)`:""}. Appelez les secours ou rendez-vous aux urgences de l’hôpital.`
+      :`Tous les centres proches sont saturés${seuil!=null?` ou ont plus de ${seuil} min d’attente`:""}. Réessayez dans quelques minutes ou choisissez un centre dans la liste ci-dessous.`;
+    zone.innerHTML=`<span class="reco-etiquette">Centre recommandé</span><p class="reco-vide"><strong>Aucun centre recommandé</strong>${detail}</p>`;
+    return;
+  }
+  const trajet=centre.trajet_min==null?"—":`≈ ${centre.trajet_min} min`;
+  const attente=centre.attente_min==null?"—":`${centre.attente_min} min`;
+  const total=centre.total_min==null?"—":`≈ ${centre.total_min} min`;
+  zone.innerHTML=`
+    <span class="reco-etiquette">Meilleur centre pour vous${centre.distance_km!=null&&centre.distance_km===(dernierResultat&&Math.min(...(dernierResultat.centres||[]).map(c=>c.distance_km)))?" · aussi le plus proche":""}</span>
+    <h3>${esc(joli(centre.nom))}</h3>
+    <div class="reco-total"><strong>${total}</strong><span>au total, trajet et attente compris</span></div>
+    <dl class="reco-metriques">
+      <div><dt>Distance</dt><dd>${distanceTexte(centre)}</dd></div>
+      <div><dt>Trajet</dt><dd>${trajet}</dd></div>
+      <div><dt>Attente <span class="badge sim">Simulé</span></dt><dd>${attente}</dd></div>
+    </dl>
+    <div>
+      <div class="reco-affluence-tete"><b>${centre.presents} / ${centre.capacite} places</b>${etiq(centre.statut_code)}</div>
+      ${jauge(centre.presents,centre.capacite,centre.statut_code)}
+    </div>`;
+}
+
+/* ---------- Autres centres ---------- */
+function ligneCentre(c){
+  const rang=c._rang?`<span class="rang${c._rang===1?" un":""}">${c._rang}</span>`:`<span class="rang aucun" title="Centre écarté">—</span>`;
+  const tag=c._choisi?`<span class="badge reco">Recommandé</span>`:"";
+  const trajet=c.trajet_min==null?"—":`≈ ${c.trajet_min} min`;
+  const attente=c.attente_min==null?"—":`${c.attente_min} min`;
+  const total=c.total_min==null?"—":`≈ ${c.total_min} min`;
+  const note=c.raison&&c.raison.startsWith("écarté")&&c.raison!=="écarté : saturé"?`<span class="sous">${esc(c.raison)}</span>`:"";
+  return `<tr class="cliquable" tabindex="0" data-id="${esc(c.centre_id)}" aria-label="Voir ${esc(joli(c.nom))} sur la carte">
+    <td class="c-rang" data-label="Priorité">${rang}</td>
+    <td class="c-centre" data-label="Centre"><strong>${esc(joli(c.nom))}${tag}</strong><span class="sous"><span>${esc(joli(c.delegation_nom))}</span></span>${note}</td>
+    <td class="col-num" data-label="Distance">${distanceTexte(c)}</td>
+    <td class="col-num" data-label="Trajet">${trajet}</td>
+    <td class="col-num" data-label="Attente">${attente}</td>
+    <td class="col-num" data-label="Temps total">${total}</td>
+    <td class="col-num" data-label="Présents / places">${c.presents} / ${c.capacite}</td>
+    <td data-label="Statut">${etiq(c.statut_code)}</td></tr>`;
+}
+
+const estViable=c=>!(c.raison||"").startsWith("écarté");
+
+function rendreAutres(){
+  document.getElementById("tableau-autres").hidden=!autresCentres.length;
+  document.getElementById("resultat-autres").innerHTML=autresCentres.map(ligneCentre).join("");
+}
+
+function ordrePriorite(centres,idChoisi){
+  const parDist=(a,b)=>(a.distance_km??1e9)-(b.distance_km??1e9);
+  const choisi=centres.filter(c=>c.centre_id===idChoisi);
+  const autres=centres.filter(c=>c.centre_id!==idChoisi);
+  const ok=autres.filter(estViable).sort(parDist),ko=autres.filter(c=>!estViable(c)).sort(parDist);
+  let n=0;
+  return [...choisi.map(c=>({...c,_choisi:true,_rang:++n})),...ok.map(c=>({...c,_rang:++n})),...ko.map(c=>({...c,_rang:0}))];
+}
+
+function afficherAutresCentres(centres,seuil_attente_min,seuil_charge_pourcent,nb_ecartes_urgence,urgence,idChoisi){
+  autresCentres=ordrePriorite(centres||[],idChoisi);
+  if(!autresCentres.length){
+    document.getElementById("resultat-autres").innerHTML="";
+    document.getElementById("tableau-autres").hidden=true;
+    document.getElementById("contexte-urgence").textContent=seuil_attente_min==null?"Aucun autre centre à proximité pour le moment.":"Aucun autre centre à proximité.";
+    return;
+  }
+  let contexte;
+  if(urgence==="normale"){
+    contexte=`Mode normal<span class="sep">|</span>attente maximale ${seuil_attente_min} min`;
+  }else{
+    contexte=`Mode urgence<span class="sep">|</span>attente maximale ${seuil_attente_min} min<span class="sep">|</span>${nb_ecartes_urgence} centre${nb_ecartes_urgence>1?"s":""} chargé${nb_ecartes_urgence>1?"s":""} écarté${nb_ecartes_urgence>1?"s":""} (≥ ${seuil_charge_pourcent} %)`;
+  }
+  const nbViables=autresCentres.filter(c=>estViable(c)&&!c._choisi).length;
+  if(!nbViables)contexte+=`<span class="sep">|</span>aucun autre centre disponible`;
+  document.getElementById("contexte-urgence").innerHTML=contexte;
+  rendreAutres();
+}
+
+
+/* ---------- Carte ---------- */
+const carte=L.map("carte").setView([36.4563,10.7335],11);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(carte);
+window.addEventListener("load",()=>setTimeout(()=>carte.invalidateSize(),0));
+
+function styleMarqueur(c){
+  return {radius:8,color:"#ffffff",weight:2,fillColor:FILL[c.statut_code]||"#94a3b8",fillOpacity:.92};
+}
+
+function popupCentre(c,avecDistance){
+  const dist=avecDistance&&c.distance_km!=null?`<span class="ligne">${distanceTexte(c)} de vous</span>`:"";
+  return `<div class="pop"><strong>${esc(joli(c.nom))}</strong>${dist}<span class="ligne">${c.presents} / ${c.capacite} places ${etiq(c.statut_code)} <span class="badge sim">Simulé</span></span></div>`;
+}
+
+async function chargerCarte(){
+  try{
+    const x=await fetch("/centres-geo").then(r=>r.json());
+    x.centres.forEach(c=>{
+      donneesCentres[c.centre_id]=c;
+      const marker=L.circleMarker([c.lat,c.lon],styleMarqueur(c)).addTo(carte);
+      marker.bindPopup(popupCentre(c,false));
+      marqueursCentres[c.centre_id]=marker;
+    });
+    if(x.centres.length&&!patient){carte.fitBounds(L.featureGroup(Object.values(marqueursCentres)).getBounds().pad(.15));}
+  }catch(e){messageCarte("Carte indisponible.");}
+}
+
+function placerPatient(lat,lon,precision){
+  patient={lat,lon};precisionPatient=precision||null;
+  if(marqueurPatient)carte.removeLayer(marqueurPatient);
+  if(ligneChoix){carte.removeLayer(ligneChoix);ligneChoix=null;}
+  if(halo){carte.removeLayer(halo);halo=null;}
+  const icone=L.divIcon({className:"moi-icone",html:"<span></span>",iconSize:[22,22],iconAnchor:[11,11]});
+  marqueurPatient=L.marker([lat,lon],{draggable:true,icon:icone,keyboard:true,title:"Votre position"}).addTo(carte)
+    .bindTooltip(`Vous êtes ici${precision?` (±${Math.round(precision)} m)`:""}`,{direction:"top",offset:[0,-12]});
+  marqueurPatient.on("dragend",e=>{const p=e.target.getLatLng();placerPatient(p.lat,p.lng);});
+  rechercherProche();
+}
+
+function focusCentre(id){
+  const marker=marqueursCentres[id];
+  if(!marker)return;
+  carte.setView(marker.getLatLng(),Math.max(carte.getZoom(),14),{animate:!reduit});
+  marker.openPopup();
+  document.getElementById("carte").scrollIntoView({behavior:reduit?"auto":"smooth",block:"nearest"});
+}
+
+async function rechercherProche(){
+  if(!patient)return;
+  const moi=++numRecherche;
+  try{
+    await cartePrete;
+    const r=await fetch("/proche-centre",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lat:patient.lat,lon:patient.lon,urgence:document.getElementById("u").value})});
+    const x=await r.json();if(!r.ok)throw new Error(x.detail||"Erreur");
+    if(moi!==numRecherche)return;
+    dernierResultat=x;
+    if(codeDetail)chargerCentres(codeDetail,false);
+    afficherRecommandation(x.choisi,x);
+    const tries=(x.centres||[]).filter(c=>c.distance_km!=null);
+    afficherPlusProche(x.choisi,tries.length?tries.reduce((m,c)=>c.distance_km<m.distance_km?c:m):null);
+    afficherAutresCentres(x.centres||[],x.seuil_attente_min,x.seuil_charge_pourcent,x.nb_ecartes_urgence,x.urgence,x.choisi?x.choisi.centre_id:null);
+    (x.centres||[]).forEach(c=>{const marker=marqueursCentres[c.centre_id];if(marker){marker.setPopupContent(popupCentre(c,true));}});
+    if(ligneChoix){carte.removeLayer(ligneChoix);ligneChoix=null;}
+    if(halo){carte.removeLayer(halo);halo=null;}
+    const choisi=x.choisi?marqueursCentres[x.choisi.centre_id]:null;
+    if(choisi){
+      ligneChoix=L.polyline([[patient.lat,patient.lon],[choisi.getLatLng().lat,choisi.getLatLng().lng]],{color:"#0b5cab",weight:3,dashArray:"7 7"}).addTo(carte);
+      halo=L.circleMarker(choisi.getLatLng(),{radius:17,color:"#0b5cab",weight:3,fill:false,interactive:false}).addTo(carte);
+    }
+    let dansNabeul=true;
+    try{dansNabeul=(await fetch(`/position-dans-nabeul?lat=${patient.lat}&lon=${patient.lon}`).then(q=>q.json())).dans_nabeul;}catch(e){}
+    if(moi!==numRecherche)return;
+    if(!dansNabeul){
+      messageCarte("Position hors du gouvernorat de Nabeul.");
+      avertirPrecision(true);
+      const groupe=L.featureGroup(Object.values(marqueursCentres));
+      if(groupe.getLayers().length)carte.fitBounds(groupe.getBounds().pad(.15));
+    }else{
+      messageCarte(useChiefLieuFallback?"Position approximative (chef-lieu). Déplacez le repère pour la préciser.":"Position placée. Vous pouvez la déplacer ou cliquer sur la carte.");
+      avertirPrecision(false);
+      const points=[[patient.lat,patient.lon]];
+      if(choisi)points.push([choisi.getLatLng().lat,choisi.getLatLng().lng]);
+      if(points.length>1)carte.fitBounds(L.latLngBounds(points).pad(.4),{maxZoom:15,animate:!reduit});
+      else carte.setView(points[0],14,{animate:!reduit});
+    }
+  }catch(e){
+    if(moi!==numRecherche)return;
+    afficherRecommandation(null);
+    afficherPlusProche(null,null);
+    afficherAutresCentres([],null,null,0,"normale");
+    messageCarte("Recherche indisponible. Vérifiez la connexion puis déplacez le repère pour réessayer.");
+  }
+}
+
+function trouver(){return rechercherProche();}
+
+function avertirPrecision(horsNabeul){
+  const zone=document.getElementById("alerte-position"),txt=document.getElementById("texte-alerte-position");
+  const imprecis=precisionPatient&&precisionPatient>1500;
+  if(!horsNabeul&&!imprecis){zone.hidden=true;return;}
+  const km=precisionPatient?(precisionPatient/1000).toLocaleString("fr-FR",{maximumFractionDigits:1}):null;
+  txt.innerHTML=horsNabeul
+    ?`<strong>Votre position détectée est hors du gouvernorat de Nabeul.</strong> Elle vient peut-être d’un VPN ou d’une localisation imprécise${km?` (±${km} km)`:""}. Les résultats ci-dessous ne sont fiables que si vous indiquez votre vraie position : choisissez votre délégation ou cliquez sur la carte.`
+    :`<strong>Position peu précise (±${km} km).</strong> Déplacez le repère violet sur votre vraie position ou choisissez votre délégation.`;
+  zone.hidden=false;
+}
+document.getElementById("btn-choisir-deleg").addEventListener("click",()=>{
+  const d=document.getElementById("dialog-delegation");
+  if(d.hidden)document.getElementById("toggle-position").click();
+  d.scrollIntoView({behavior:reduit?"auto":"smooth",block:"center"});
+});
+
+/* ---------- Position : géolocalisation ou chef-lieu ---------- */
+let chefslieux={},useChiefLieuFallback=false;
+
+async function chargerChefsLieux(){
+  try{const data=await fetch("/chefs-lieux").then(q=>q.json());chefslieux=data.chefs_lieux||{};}catch(e){console.error("Erreur chargement chefs-lieux:",e);}
+}
+
+function demanderGeoloc(messageRefus){
+  if(!navigator.geolocation){messageCarte("Géolocalisation indisponible. Cliquez sur la carte pour placer votre position.");return;}
+  navigator.geolocation.getCurrentPosition(
+    p=>placerPatient(p.coords.latitude,p.coords.longitude,p.coords.accuracy),
+    ()=>messageCarte(messageRefus),
+    {enableHighAccuracy:true,timeout:10000,maximumAge:0});
+}
+
+carte.on("click",e=>placerPatient(e.latlng.lat,e.latlng.lng));
+demanderGeoloc("Position non autorisée. Cliquez sur la carte ou choisissez votre délégation.");
+
+document.getElementById("toggle-position").addEventListener("click",async()=>{
+  const dialog=document.getElementById("dialog-delegation");
+  const bouton=document.getElementById("toggle-position");
+  if(!useChiefLieuFallback){
+    if(!dialog.hidden){dialog.hidden=true;bouton.setAttribute("aria-expanded","false");return;}
+    if(!Object.keys(chefslieux).length)await chargerChefsLieux();
+    const sel=document.getElementById("selection-delegation");
+    if(!sel.options.length){
+      const delegations=Object.values(chefslieux).sort((a,b)=>a.delegation.localeCompare(b.delegation,"fr"));
+      sel.innerHTML=delegations.map(d=>`<option value="${d.code}" data-lat="${d.lat}" data-lon="${d.lon}">${esc(joli(d.delegation))}</option>`).join("");
+    }
+    dialog.hidden=false;
+    sel.focus();
+    bouton.setAttribute("aria-expanded","true");
+  }else{
+    useChiefLieuFallback=false;
+    bouton.textContent="Je ne partage pas ma position";
+    dialog.hidden=true;
+    demanderGeoloc("Position non autorisée. Cliquez sur la carte ou choisissez votre délégation.");
+  }
+});
+
+document.getElementById("btn-confirmer-delegation").addEventListener("click",()=>{
+  const sel=document.getElementById("selection-delegation");
+  const opt=sel.options[sel.selectedIndex];
+  if(!opt)return;
+  useChiefLieuFallback=true;
+  document.getElementById("toggle-position").textContent="Utiliser ma géolocalisation";
+  document.getElementById("dialog-delegation").hidden=true;
+  document.getElementById("toggle-position").setAttribute("aria-expanded","false");
+  placerPatient(parseFloat(opt.dataset.lat),parseFloat(opt.dataset.lon));
+});
+document.getElementById("btn-annuler-delegation").addEventListener("click",()=>{document.getElementById("dialog-delegation").hidden=true;document.getElementById("toggle-position").setAttribute("aria-expanded","false");});
+
+/* ---------- Urgence ---------- */
+document.querySelectorAll("#choix-urgence button").forEach(b=>b.addEventListener("click",()=>{
+  const champ=document.getElementById("u");
+  if(champ.value===b.dataset.valeur)return;
+  champ.value=b.dataset.valeur;
+  document.querySelectorAll("#choix-urgence button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  champ.dispatchEvent(new Event("change"));
+}));
+
+document.getElementById("u").addEventListener("change",()=>{
+  document.getElementById("message-urgence").style.display=document.getElementById("u").value==="urgente"?"block":"none";
+  trouver();
+});
+
+/* ---------- Clics sur les listes ---------- */
+function activerLigne(e,selecteur,action){
+  if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
+  const el=e.target.closest(selecteur);
+  if(!el)return;
+  e.preventDefault();
+  action(el);
+}
+const listeAutres=document.getElementById("resultat-autres");
+["click","keydown"].forEach(t=>listeAutres.addEventListener(t,e=>activerLigne(e,"tr.cliquable",el=>focusCentre(el.dataset.id))));
+const corpsDelegations=document.getElementById("t");
+corpsDelegations.addEventListener("click",e=>{const b=e.target.closest(".deleg");if(b)chargerCentres(Number(b.dataset.code));});
+
+const cartePrete=chargerCarte();
+chargerEtat();setInterval(chargerEtat,5000);
+</script>
+</body></html>

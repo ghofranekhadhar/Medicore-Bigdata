@@ -1,0 +1,18 @@
+{
+  "attributes": {
+    "title": "Simulation — Flux d'événements dans le temps",
+    "description": "Flux d'événements simulés au fil du temps (source simulation)",
+    "visState": "{\"params\":{\"valueAxes\":[{\"scale\":{\"type\":\"linear\",\"mode\":\"normal\",\"setYExtents\":false},\"style\":{},\"labels\":{\"rotate\":0,\"filter\":false,\"show\":true,\"truncate\":100},\"title\":{\"text\":\"Nombre d'événements\"},\"show\":true,\"position\":\"left\",\"name\":\"LeftAxis-1\",\"id\":\"ValueAxis-1\",\"type\":\"value\"}],\"legendPosition\":\"right\",\"categoryAxes\":[{\"scale\":{\"mode\":\"normal\",\"type\":\"time\"},\"style\":{},\"title\":{},\"labels\":{\"filter\":false,\"show\":true,\"truncate\":100},\"show\":true,\"type\":\"category\",\"id\":\"CategoryAxis-1\",\"position\":\"bottom\"}],\"seriesParams\":[{\"data\":{\"label\":\"Événements\",\"id\":\"1\"},\"showCircles\":true,\"interpolate\":\"linear\",\"show\":true,\"valueAxis\":\"ValueAxis-1\",\"drawLinesBetweenPoints\":true,\"type\":\"line\",\"mode\":\"normal\",\"colorPicker\":{\"fill\":\"#0f5c55\"}}],\"addLegend\":true,\"addTooltip\":true,\"type\":\"line\",\"grid\":{\"categoryLines\":false,\"style\":{\"color\":\"#eee\"}},\"colors\":[\"#0f5c55\"]},\"type\":\"histogram\",\"title\":\"Simulation — Flux d'événements dans le temps\",\"aggs\":[{\"params\":{\"field\":\"events\"},\"schema\":\"metric\",\"id\":\"1\",\"type\":\"sum\",\"enabled\":true},{\"params\":{\"field\":\"window_start\",\"interval\":\"auto\",\"customInterval\":\"2h\",\"min_doc_count\":0},\"schema\":\"segment\",\"id\":\"2\",\"type\":\"date_histogram\",\"enabled\":true}]}",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"query\":{\"query\":\"source : \\\"simulation\\\"\",\"language\":\"kuery\"},\"filter\":[],\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+    },
+    "uiStateJSON": "{\"vis\":{\"colors\":{\"Événements\":\"#0f5c55\"}}}"
+  },
+  "references": [
+    {
+      "type": "index-pattern",
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "id": "accessflow-activite-simulation-data-view"
+    }
+  ]
+}

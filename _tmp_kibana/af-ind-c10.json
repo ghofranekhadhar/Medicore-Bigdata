@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "title": "Centres pour 10 000 habitants",
+    "description": "Indicateurs réels des 16 délégations du gouvernorat de Nabeul.",
+    "version": 1,
+    "visState": "{\"title\": \"Centres pour 10 000 habitants\", \"type\": \"horizontal_bar\", \"aggs\": [{\"id\": \"1\", \"enabled\": true, \"schema\": \"metric\", \"type\": \"avg\", \"params\": {\"field\": \"centres_pour_10000_habitants\", \"customLabel\": \"Centres pour 10 000 habitants\"}}, {\"id\": \"2\", \"enabled\": true, \"schema\": \"segment\", \"type\": \"terms\", \"params\": {\"field\": \"delegation\", \"size\": 16, \"order\": \"desc\", \"orderBy\": \"1\", \"customLabel\": \"Délégation\"}}], \"params\": {\"addLegend\": false, \"addTooltip\": true, \"addTimeMarker\": false, \"legendPosition\": \"right\", \"type\": \"histogram\", \"grid\": {\"categoryLines\": false, \"style\": {\"color\": \"#CFE0FF\"}}, \"categoryAxes\": [{\"id\": \"CategoryAxis-1\", \"type\": \"category\", \"position\": \"left\", \"show\": true, \"style\": {}, \"scale\": {\"type\": \"linear\"}, \"labels\": {\"show\": true, \"truncate\": 32, \"filter\": false, \"rotate\": 0}, \"title\": {\"text\": \"Délégation\"}}], \"valueAxes\": [{\"id\": \"ValueAxis-1\", \"name\": \"ValueAxis-1\", \"type\": \"value\", \"position\": \"bottom\", \"show\": true, \"style\": {}, \"scale\": {\"type\": \"linear\", \"mode\": \"normal\", \"setYExtents\": true, \"defaultYExtents\": false, \"min\": 0, \"max\": 3}, \"labels\": {\"show\": true, \"rotate\": 0, \"filter\": false, \"truncate\": 100}, \"title\": {\"text\": \"Centres pour 10 000 habitants\"}}], \"seriesParams\": [{\"show\": true, \"type\": \"histogram\", \"mode\": \"normal\", \"data\": {\"label\": \"Centres pour 10 000 habitants\", \"id\": \"1\"}, \"valueAxis\": \"ValueAxis-1\", \"drawLinesBetweenPoints\": true, \"showCircles\": false, \"interpolate\": \"linear\", \"color\": \"#1F63C6\"}], \"colors\": [\"#1F63C6\"]}}",
+    "uiStateJSON": "{\"vis\": {\"colors\": {\"Centres pour 10 000 habitants\": \"#1F63C6\"}}}",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\", \"filter\": [], \"query\": {\"language\": \"kuery\", \"query\": \"\"}}"
+    }
+  },
+  "references": [
+    {
+      "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+      "type": "index-pattern",
+      "id": "1582a0a6-6b86-4de8-9731-fb137d27f380"
+    }
+  ]
+}

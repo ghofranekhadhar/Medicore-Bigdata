@@ -1,0 +1,16 @@
+VALIDATION DES LIMITES DES DÉLÉGATIONS — NABEUL
+====================================================
+
+Source : portail national data.gov.tn, ressource des délégations tunisiennes.
+Métadonnée du portail : format GeoJSON ; contenu téléchargé : TopoJSON (type Topology).
+Date de dernière modification indiquée par le portail : 11 mars 2025.
+CRS : aucun CRS n'est déclaré dans la Topology ni dans les métadonnées consultées. Les coordonnées décodées sont des degrés longitude/latitude plausibles pour la Tunisie, mais WGS 84 / EPSG:4326 n'est pas confirmé et ne doit pas être déclaré comme tel.
+Géométries source pour Nabeul (gov_id=15) : 16.
+Délégations attendues dans la population : 16.
+Géométries extraites et validées structurellement : 16.
+Références d'arcs contrôlées : 86 (dont 36 inversées), 54 arcs uniques.
+Contrôles réussis : application de scale/translate, références positives et négatives, ordre des coordonnées, égalité exacte avec la conversion des arcs, anneaux fermés, coordonnées numériques finies et emprise plausible en Tunisie.
+Emprise décodée (longitude min, latitude min, longitude max, latitude max) : 10.327647, 36.363155, 11.135671, 37.142405.
+Limite : ces contrôles sont structurels et ne remplacent pas une validation OGC/cadastrale formelle ou une confirmation du CRS par le producteur.
+Décision : la couche peut être conservée et jointe aux indicateurs par code administratif ; une carte thématique doit attendre la confirmation explicite du CRS.
+Aucune carte ni distance n'a été produite dans cette étape.
