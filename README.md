@@ -1,98 +1,157 @@
 # AccessFlow — Big Data Santé, Nabeul
 
-AccessFlow étudie descriptivement les indicateurs territoriaux de santé des
-16 délégations du gouvernorat de Nabeul : **863 172 habitants** et **93 centres
-recensés**. Les ratios non calculables restent `NA` : ils ne sont jamais
-remplacés par zéro.
+AccessFlow est une plateforme Big Data dédiée à l'analyse descriptive des indicateurs territoriaux de santé dans les 16 délégations du gouvernorat de Nabeul.
 
-Les données de consultations de démonstration sont fictives et isolées par le
-champ `source: simulation`, un topic Kafka, une collection MongoDB, des clés
-Redis et un index Elasticsearch propres. Elles ne sont pas des données réelles
-de soins.
+Le projet s'appuie sur une population de **863 172 habitants** et **93 centres de santé recensés**. Les ratios qui ne peuvent pas être calculés à partir des données disponibles sont représentés par `NA`, et non par zéro.
 
-## Prérequis
+Les données territoriales et les événements simulés sont clairement distingués. Les consultations utilisées pour les démonstrations sont fictives et identifiées par le champ `source: simulation`. Elles sont isolées dans des topics Kafka, une collection MongoDB, des clés Redis et un index Elasticsearch dédiés. Elles ne représentent pas des données réelles de soins.
+
+## 1. Prérequis
 
 - Docker Desktop démarré ;
 - PowerShell ouvert à la racine du projet ;
-- ports locaux : Elasticsearch 9201, Kibana 5602, Kafka 9092, Kafka UI 8085,
-  MongoDB AccessFlow 27018, Redis 6379, Jupyter 8888.
+- les ports locaux suivants disponibles :
 
-## A — démarrer la stack
+| Service | Port |
+|---|---:|
+| Elasticsearch | 9201 |
+| Kibana | 5602 |
+| Kafka | 9092 |
+| Kafka UI | 8085 |
+| MongoDB AccessFlow | 27018 |
+| Redis | 6379 |
+| Jupyter | 8888 |
+| Prototype d'orientation patient | 8090 |
+
+## 2. Démarrer la plateforme
+
+Démarrer les services :
 
 ```powershell
 docker compose -f elk/docker-compose.yml up -d
+```
+
+Vérifier leur état :
+
+```powershell
 docker compose -f elk/docker-compose.yml ps
 ```
 
-Interfaces : Elasticsearch `http://127.0.0.1:9201`, Kibana
-`http://127.0.0.1:5602`, Kafka UI `http://127.0.0.1:8085`, Jupyter
-`http://127.0.0.1:8888`, prototype patient `http://127.0.0.1:8090`.
+### Interfaces disponibles
 
-## Module Orientation patient (prototype simulé)
+- Elasticsearch : http://127.0.0.1:9201
+- Kibana : http://127.0.0.1:5602
+- Kafka UI : http://127.0.0.1:8085
+- Jupyter : http://127.0.0.1:8888
+- Prototype d'orientation patient : http://127.0.0.1:8090
 
-Ce module ne contient aucune donnée de soin réelle en temps réel. Il combine
-le nombre réel de centres par délégation et le voisinage administratif issu des
-limites disponibles avec des événements explicitement marqués
-`source: simulation`. La proximité ne signifie ni GPS, ni distance, ni temps
-de trajet. El Mida et Takelsa ont une capacité nulle, car elles ont zéro centre
-recensé, et sont toujours orientées vers une voisine disponible.
+## 3. Prototype d'orientation patient
 
-Démo de deux minutes :
+Ce module expérimental combine le nombre recensé de centres par délégation, le voisinage administratif disponible et des événements explicitement identifiés comme simulés.
+
+Il ne fournit ni géolocalisation GPS, ni calcul de distance, ni estimation du temps de trajet. Les recommandations reposent sur le voisinage administratif et la disponibilité définie dans le prototype.
+
+El Mida et Takelsa disposent d'une capacité nulle dans le modèle, car aucun centre n'y est recensé dans les données utilisées. Elles sont donc orientées vers une délégation voisine disposant d'une capacité disponible.
+
+### Démonstration en deux minutes
+
+**Étape 1 — Créer le topic Kafka**
+
+Cette commande peut être exécutée plusieurs fois sans créer de doublon :
 
 ```powershell
-# 1. Créer le topic une seule fois
 docker compose -f elk/docker-compose.yml exec -T kafka /opt/kafka/bin/kafka-topics.sh `
-  --bootstrap-server kafka:9092 --create --if-not-exists --topic accessflow.occupation.v1 --partitions 1 --replication-factor 1
-# 2. Lancer le streaming (dans une seconde console)
+  --bootstrap-server kafka:9092 `
+  --create --if-not-exists `
+  --topic accessflow.occupation.v1 `
+  --partitions 1 `
+  --replication-factor 1
+```
+
+**Étape 2 — Lancer le streaming**
+
+Dans une deuxième console PowerShell :
+
+```powershell
 docker compose -f elk/docker-compose.yml exec -T spark spark-submit `
   --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 `
   /home/jovyan/work/src/streaming/streaming_occupation.py
-# 3. Émettre un scénario fictif de saturation d'Hammamet
+```
+
+**Étape 3 — Générer un scénario fictif de saturation à Hammamet**
+
+Dans une troisième console :
+
+```powershell
 docker compose -f elk/docker-compose.yml exec -T spark python `
   /home/jovyan/work/src/simulateur/producteur_occupation.py `
   --duration 4 --rate 20 --scenario saturation-hammamet
 ```
 
-Ouvrir ensuite `http://127.0.0.1:8090` ou le dashboard Kibana
-`AccessFlow — Orientation patient (simulation)`. Les tests du moteur sont
-dans `tests/test_recommandation_orientation.py` et s'exécutent dans le
-conteneur `orientation-api` :
+**Étape 4 — Consulter les résultats**
+
+Ouvrir le prototype sur http://127.0.0.1:8090 ou consulter dans Kibana le tableau de bord `AccessFlow — Orientation patient (simulation)`.
+
+### Tests du moteur d'orientation
+
+Les tests sont disponibles dans `tests/test_recommandation_orientation.py`. Pour les exécuter dans le conteneur `orientation-api` :
 
 ```powershell
 docker compose -f elk/docker-compose.yml exec -T orientation-api sh -lc `
   'PYTHONPATH=/work python -m pytest -q /work/tests/test_recommandation_orientation.py'
 ```
 
-## B — vérifier les indicateurs validés
+## 4. Vérifier les indicateurs territoriaux
+
+Consulter le nombre de documents indexés dans Elasticsearch :
 
 ```powershell
 curl.exe "http://127.0.0.1:9201/accessflow-indicateurs-delegation-v1/_count"
 ```
 
-Attendu : 16 documents. Les sommes attendues sont 863172 habitants et 93
-centres. Le dashboard historique est dans Kibana sous
-`AccessFlow — Indicateurs territoriaux de Nabeul`.
+**Résultats attendus :**
 
-## C — exécuter le batch PySpark
+- 16 documents, correspondant aux 16 délégations ;
+- 863 172 habitants au total ;
+- 93 centres de santé recensés.
+
+Le tableau de bord correspondant dans Kibana est `AccessFlow — Indicateurs territoriaux de Nabeul`.
+
+## 5. Exécuter le traitement batch avec PySpark
+
+Lancer le contrôle des indicateurs :
 
 ```powershell
 docker compose -f elk/docker-compose.yml exec -T spark spark-submit `
   /home/jovyan/work/src/batch/controle_indicateurs_spark.py
 ```
 
-Preuve : `results/spark/rapport_comparaison_spark.txt`.
+Le rapport de comparaison est disponible dans :
 
-## D — vérifier ou créer les topics Kafka
+`results/spark/rapport_comparaison_spark.txt`
+
+## 6. Vérifier les topics Kafka
+
+Lister les topics disponibles :
 
 ```powershell
 docker compose -f elk/docker-compose.yml exec -T kafka `
-  /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list
+  /opt/kafka/bin/kafka-topics.sh `
+  --bootstrap-server kafka:9092 --list
 ```
 
-Topics AccessFlow : `accessflow.indicateurs.v1`, `accessflow.activite.v1`,
-`accessflow.personnel.v1`, `accessflow.equipements.v1`.
+Les topics AccessFlow utilisés pour les différents domaines sont :
 
-## E — produire des consultations simulées
+- `accessflow.indicateurs.v1`
+- `accessflow.activite.v1`
+- `accessflow.personnel.v1`
+- `accessflow.equipements.v1`
+
+Le topic `accessflow.occupation.v1` est utilisé par la démonstration d'orientation patient.
+
+## 7. Générer des consultations simulées
+
+Pour produire 100 événements fictifs :
 
 ```powershell
 docker compose -f elk/docker-compose.yml exec -T spark python `
@@ -100,23 +159,28 @@ docker compose -f elk/docker-compose.yml exec -T spark python `
   --count 100 --rate 20 --run-id sim-manuel-001
 ```
 
-Le producteur lit les 16 délégations validées et ajoute
-`source: simulation` à chaque message.
+Le producteur utilise les 16 délégations validées et ajoute le champ `source: simulation` à chaque événement.
 
-## F — lancer le streaming de données RÉELLES Odoo
+Ces données servent uniquement aux tests et aux démonstrations.
+
+## 8. Traiter les événements de rendez-vous provenant d'Odoo
+
+Le job suivant traite les événements provenant du topic Kafka `sante.rendezvous.events` :
 
 ```powershell
-docker compose -f elk/docker-compose.yml exec -T spark spark-submit \
-  --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 \
-  /home/jovyan/work/src/streaming/streaming_rdv_odoo.py \
+docker compose -f elk/docker-compose.yml exec -T spark spark-submit `
+  --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 `
+  /home/jovyan/work/src/streaming/streaming_rdv_odoo.py `
   --max-seconds 60
 ```
 
-Le job lit depuis topic `sante.rendezvous.events` (source="odoo"), maintient l'état par rdv_id,
-dédoublonne event_id, calcule par centre l'affluence (patients en attente) et l'attente médiane,
-puis écrit dans Redis avec clés `accessflow:rdv:real:*` (séparées de la simulation).
+Selon son implémentation, le job maintient l'état des rendez-vous à partir de `rdv_id`, déduplique les événements avec `event_id`, calcule des indicateurs par centre — notamment les patients en attente et l'attente médiane — puis écrit les résultats dans Redis avec des clés préfixées par `accessflow:rdv:real:`.
 
-## G — lancer le streaming de simulation (inchangé)
+Ce traitement concerne les événements provenant d'Odoo. Leur disponibilité dépend de la présence des événements dans le topic Kafka et du fonctionnement de la source.
+
+## 9. Exécuter le streaming d'activité simulée
+
+Lancer le traitement des événements fictifs :
 
 ```powershell
 docker compose -f elk/docker-compose.yml exec -T spark spark-submit `
@@ -125,41 +189,46 @@ docker compose -f elk/docker-compose.yml exec -T spark spark-submit `
   --max-seconds 60
 ```
 
-Le job valide le schéma, écrit dans MongoDB `accessflow.activite_simulation`,
-met à jour Redis `accessflow:simulation:*`, agrège dans
-`accessflow-activite-simulation-v1` et conserve son checkpoint sous
-`results/streaming/checkpoints/`.
+Le job valide le schéma des événements, écrit les données dans la collection MongoDB `accessflow.activite_simulation`, met à jour les clés Redis `accessflow:simulation:*` et agrège les résultats dans l'index Elasticsearch `accessflow-activite-simulation-v1`.
 
-## G — lancer le streaming de simulation (inchangé)
+Le checkpoint du traitement est conservé dans `results/streaming/checkpoints/`.
 
-```powershell
-docker compose -f elk/docker-compose.yml exec -T spark spark-submit \
-  --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 \
-  /home/jovyan/work/src/streaming/streaming_activite_simulation.py \
-  --max-seconds 60
-```
+## 10. Consulter les tableaux de bord
 
-## H — consulter les visualisations
+Deux tableaux de bord permettent de distinguer les données territoriales des démonstrations simulées :
 
-- Indicateurs territoriaux réels disponibles :
-  `AccessFlow — Indicateurs territoriaux de Nabeul` ;
-- démonstration fictive : `AccessFlow — Activité simulée`.
+- **AccessFlow — Indicateurs territoriaux de Nabeul :** consultation des indicateurs territoriaux disponibles ;
+- **AccessFlow — Activité simulée :** visualisation des événements fictifs et des résultats de leur traitement.
 
-La seconde ne doit jamais être interprétée comme une activité réelle.
+Les résultats de simulation ne doivent pas être interprétés comme une activité réelle des centres de santé.
 
-## H — arrêter la stack sans supprimer les données
+## 11. Arrêter la plateforme
+
+Pour arrêter les services sans supprimer les données persistantes :
 
 ```powershell
 docker compose -f elk/docker-compose.yml down
 ```
 
-Ne pas utiliser `down -v` : les volumes contiennent les données persistantes.
+**Important :** ne pas utiliser `docker compose down -v` si les volumes doivent être conservés, car cette option supprime également les volumes associés au projet.
 
-## Preuves principales
+## 12. Fichiers de référence et résultats
 
-- Batch : `results/spark/rapport_comparaison_spark.txt` ;
-- tests : `results/tests/resultats_performance.csv` et
-  `results/tests/resume_tests.md` ;
-- captures Kibana : `results/captures/` ;
-- journal de reprise : `PROGRESSION.md` ;
-- état final : `ETAT_FINAL.md`.
+| Fichier ou dossier | Contenu |
+|---|---|
+| `results/spark/rapport_comparaison_spark.txt` | Rapport du traitement batch |
+| `results/tests/resultats_performance.csv` | Résultats des tests de performance |
+| `results/tests/resume_tests.md` | Synthèse des tests |
+| `results/captures/` | Captures des visualisations |
+| `PROGRESSION.md` | Journal de suivi du projet |
+| `ETAT_FINAL.md` | État final documenté du projet |
+
+## Projet complémentaire
+
+**MediCore ERP** est le module de gestion des centres de santé développé avec Odoo 17. AccessFlow complète ce projet par le traitement et l'analyse des données.
+
+[Consulter le dépôt MediCore ERP](https://github.com/ghofranekhadhar/Medicore-ERP)
+
+## Auteures
+
+Ghofrane Khadhar et Nour Garali
